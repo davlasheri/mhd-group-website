@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MHD Group architecture</title>
+<meta name="claude:search" content="A bilingual English and Georgian website for an architecture studio in Tbilisi. Visitors browse and filter fourteen projects with real photographs, open project pages with galleries, and use a light study that shows six real buildings in any season and hour with simulated sky, sun, snow and interior lights. It also has studio, services, careers and contact pages with an enquiry builder. It looks like a calm architect's portfolio in concrete grey, charcoal and a red accent.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Noto+Sans+Georgian:wdth,wght@62.5..100,100..900&display=swap">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#view">Skip to content</a>
+<header id="hdr"></header>
+<main id="view" tabindex="-1"></main>
+<footer id="ftr"></footer>
+<dialog id="lb" aria-label="Photo viewer">
+ <button type="button" class="lbx" id="lbx" aria-label="Close">×</button>
+ <button type="button" class="lbn lbp" id="lbp" aria-label="Previous photo">‹</button>
+ <img id="lbi" alt="">
+ <button type="button" class="lbn lbf" id="lbf" aria-label="Next photo">›</button>
+ <p id="lbc"></p>
+</dialog>
+<script src="data.js"></script>
+<script src="light.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
