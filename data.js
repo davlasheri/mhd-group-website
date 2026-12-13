@@ -4,8 +4,8 @@ window.MHD = {
 contact: {
   email: "architectsmhdgroup@gmail.com",
   phone: "+995 97990929",            /* as listed on Architizer; confirm the digits with the studio */
-  web: "www.mhdarchitecture.com",
-  webUrl: "https://www.mhdarchitecture.com",
+  web: "mhd.ge",
+  webUrl: "https://mhd.ge",
   facebook: "https://www.facebook.com/share/1CG4XP5QCV/",
   architizer: "https://architizer.com/firms/mhd-group/"
 },
