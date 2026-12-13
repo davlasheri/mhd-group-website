@@ -7,6 +7,21 @@ const S={
 en:{
  nHome:"Home",nWork:"Projects",nLight:"Seasons",nStudio:"Studio",nSvc:"Services",nJoin:"Join us",nContact:"Contact",start:"Start a project",
  theme:"Switch between light and dark",menu:"Menu",
+ nPartners:"Partners",nNews:"News",
+ baEyebrow:"Drawing and building",baDraw:"Drawing",baPhoto:"Photo",baAria:"Move between drawing and photo",
+ baNote:"Drag the handle to compare. This line drawing is generated from the photograph as a placeholder. The studio's own sketches or renders will replace it.",
+ mtEyebrow:"Material sample",mtTitle:"See the facade in another material",
+ mtNote:"Stone is the studio's own visualisation. Wood and plaster are recoloured by computer to show the idea. For a real project the studio would render each option.",
+ paTitle:"The people and institutions we build with",
+ paLead:"Public clients, private clients and the engineers who work on our projects. Only names already published with our projects are listed.",
+ paClients:"Clients",paPartners:"Partners and recognition",paSee:"See the work",
+ paNote:"Logos will be added when the studio confirms them with each organisation.",
+ paJoinT:"Want to work with us?",paJoinP:"Engineers, consultants, suppliers and architects are welcome.",paJoinB:"How to join",
+ nwTitle:"Projects, recognition and notes from the studio",
+ nwLead:"Ten short posts about our buildings. An exact date is given where one is published. The rest carry the year of the project.",
+ kd:{award:"Recognition",project:"Project",idea:"Note",site:"Website"},
+ nwBack:"All news",nwOpen:"See more",nwHome:"Latest news",nwAll:"All news",
+ waBtn:"WhatsApp",callBtn:"Call now",
  hEyebrow:"Architecture and interiors · Tbilisi · since 2012",hTitle:"Buildings shaped by where they stand",
  hLead:"MHD Group designs homes, workplaces and public buildings across Georgia, from the Black Sea coast to the high Caucasus.",
  hSee:"See the projects",hCap:"Public Service Hall, Gldani, 2024",
@@ -79,6 +94,21 @@ en:{
 ka:{
  nHome:"მთავარი",nWork:"პროექტები",nLight:"სეზონები",nStudio:"სტუდია",nSvc:"მომსახურება",nJoin:"თანამშრომლობა",nContact:"კონტაქტი",start:"პროექტის დაწყება",
  theme:"ნათელი და მუქი რეჟიმის გადართვა",menu:"მენიუ",
+ nPartners:"პარტნიორები",nNews:"სიახლეები",
+ baEyebrow:"ნახატი და შენობა",baDraw:"ნახატი",baPhoto:"ფოტო",baAria:"გადაადგილება ნახატსა და ფოტოს შორის",
+ baNote:"შესადარებლად გადაადგილეთ სახელური. ეს ხაზოვანი ნახატი ფოტოდანაა გენერირებული და დროებითია. მას სტუდიის ესკიზები ან რენდერები ჩაანაცვლებს.",
+ mtEyebrow:"მასალის ნიმუში",mtTitle:"ნახეთ ფასადი სხვა მასალით",
+ mtNote:"ქვის ვარიანტი სტუდიის ვიზუალიზაციაა. ხე და ბათქაში კომპიუტერულად არის შეცვლილი, იდეის საჩვენებლად. რეალური პროექტისთვის თითოეულ ვარიანტს სტუდია ცალკე დაარენდერებს.",
+ paTitle:"ვისთან ერთად ვაშენებთ",
+ paLead:"საჯარო და კერძო დამკვეთები და ინჟინრები, რომლებიც ჩვენს პროექტებზე მუშაობენ. აქ მხოლოდ ის სახელებია, რომლებიც ჩვენს პროექტებთან ერთად უკვე გამოქვეყნებულია.",
+ paClients:"დამკვეთები",paPartners:"პარტნიორები და აღიარება",paSee:"ნახეთ ნამუშევარი",
+ paNote:"ლოგოები დაემატება მას შემდეგ, რაც სტუდია მათ გამოყენებას თითოეულ ორგანიზაციასთან შეათანხმებს.",
+ paJoinT:"გსურთ ჩვენთან თანამშრომლობა?",paJoinP:"ველით ინჟინრებს, კონსულტანტებს, მომწოდებლებსა და არქიტექტორებს.",paJoinB:"როგორ შემოგვიერთდეთ",
+ nwTitle:"პროექტები, აღიარება და სტუდიის ჩანაწერები",
+ nwLead:"ათი მოკლე ჩანაწერი ჩვენი შენობების შესახებ. ზუსტი თარიღი მითითებულია იქ, სადაც ის გამოქვეყნებულია. დანარჩენზე პროექტის წელია.",
+ kd:{award:"აღიარება",project:"პროექტი",idea:"ჩანაწერი",site:"ვებგვერდი"},
+ nwBack:"ყველა სიახლე",nwOpen:"ვრცლად ნახვა",nwHome:"ბოლო სიახლეები",nwAll:"ყველა სიახლე",
+ waBtn:"WhatsApp",callBtn:"დარეკვა",
  hEyebrow:"არქიტექტურა და ინტერიერი · თბილისი · 2012 წლიდან",hTitle:"არქიტექტურა, რომელსაც ადგილი კარნახობს",
  hLead:"MHD Group აპროექტებს საცხოვრებელ სახლებს, ოფისებსა და საჯარო შენობებს მთელ საქართველოში, შავი ზღვის სანაპიროდან კავკასიონის მთებამდე.",
  hSee:"ნახეთ პროექტები",hCap:"იუსტიციის სახლი, გლდანი, 2024",
@@ -160,14 +190,17 @@ const hhmm=t=>{const h=Math.floor(t+1e-6),m=Math.round((t-h)*60);return String(h
 const MARK='<svg class="mark" viewBox="0 0 742 292" fill="currentColor" stroke="currentColor" stroke-linecap="square" aria-hidden="true"><g fill="none" stroke-width="4"><path d="M4 233 H737 M4 233 L19 219 M216 14 L267 66 M337 54 V205 M350 163 H402 M405 118 V205 M405 118 H438 Q460 118 460 142 V181 Q460 205 438 205 H405"/></g><path stroke="none" d="M32 205 L211 12 L224 17 L37 205Z M150 205 L336 5 L342 5 L342 32 L156 205Z"/><text x="602" y="287" stroke="none" font-family="Archivo,sans-serif" font-size="38" textLength="137" lengthAdjust="spacingAndGlyphs">GROUP</text></svg>';
 const LVL='<svg viewBox="0 0 13 11" aria-hidden="true"><path d="M1 1 H12 L6.5 9 Z"/></svg>';
 const lvl=p=>p.alt!=null?`<span class="lvl" title="${esc(T.fAlt)}">${LVL}${fmtAlt(p.alt)} m</span>`:"";
-const NAV=[["home","nHome"],["work","nWork"],["light","nLight"],["studio","nStudio"],["services","nSvc"],["join","nJoin"],["contact","nContact"]];
+const M=window.MHD_MORE;
+const NAV=[["home","nHome"],["work","nWork"],["light","nLight"],["studio","nStudio"],["services","nSvc"],["partners","nPartners"],["news","nNews"],["join","nJoin"],["contact","nContact"]];
+const MOBILE_ONLY=["join","contact"];
+const tel=()=>D.contact.phone.replace(/[^+\d]/g,"");
 
 /* ---------- shell ---------- */
 function header(route){
- const cur=route.startsWith("p-")?"work":route;
+ const cur=route.startsWith("p-")?"work":route.startsWith("n-")?"news":route;
  $("#hdr").innerHTML=`<div class="wrap hbar">
   <a class="logo" href="#home" aria-label="MHD Group">${MARK}</a>
-  <nav class="nav" id="nav" aria-label="Main">${NAV.slice(1).map(([h,k])=>`<a href="#${h}"${cur===h?' aria-current="page"':""}>${T[k]}</a>`).join("")}</nav>
+  <nav class="nav" id="nav" aria-label="Main">${NAV.slice(1).map(([h,k])=>`<a href="#${h}"${MOBILE_ONLY.includes(h)?' class="mo"':""}${cur===h?' aria-current="page"':""}>${T[k]}</a>`).join("")}</nav>
   <button class="menu" id="menu" type="button" aria-label="${T.menu}" aria-expanded="false" aria-controls="nav"><span></span></button>
   <div class="lang" role="group" aria-label="Language">
    <button id="l-ka" type="button" aria-pressed="${st.lang==="ka"}">ქარ</button><button id="l-en" type="button" aria-pressed="${st.lang==="en"}">EN</button>
@@ -186,9 +219,14 @@ function footer(){
  $("#ftr").innerHTML=`<div class="wrap fgrid">
   <div>${MARK}<p>${T.fTag}</p></div>
   <div><h4>${T.fSite}</h4><ul>${NAV.map(([h,k])=>`<li><a href="#${h}">${T[k]}</a></li>`).join("")}</ul></div>
-  <div><h4>${T.fTalk}</h4><ul><li><a href="mailto:${c.email}">${c.email}</a></li><li><a href="tel:${c.phone.replace(/\s/g,"")}">${c.phone}</a></li><li>${T.cCity}</li></ul></div>
+  <div><h4>${T.fTalk}</h4><ul><li><a href="mailto:${c.email}">${c.email}</a></li><li><a href="tel:${tel()}">${c.phone}</a></li><li>${T.cCity}</li></ul></div>
   <div><h4>${T.fFind}</h4><ul><li><a href="${c.webUrl}" target="_blank" rel="noopener">${c.web}</a></li><li><a href="${c.architizer}" target="_blank" rel="noopener">Architizer</a></li><li><a href="${c.facebook}" target="_blank" rel="noopener">Facebook</a></li></ul></div>
  </div><div class="wrap fbase"><span>© 2026 MHD Group. ${T.rights}</span><span>${T.credit}</span></div>`;
+}
+function fab(){
+ let f=$("#fab");if(!f){f=document.createElement("div");f.id="fab";document.body.append(f);}
+ f.innerHTML=`<a class="wa" href="https://wa.me/${tel().replace("+","")}" target="_blank" rel="noopener" aria-label="${T.waBtn}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2a9.7 9.7 0 0 0-8.3 14.8L2.5 21.5l4.6-1.2A9.7 9.7 0 1 0 12 2.2Zm0 1.8a7.9 7.9 0 1 1-4 14.7l-.3-.2-2.6.7.7-2.5-.2-.3A7.9 7.9 0 0 1 12 4Zm-3 3.6c-.2 0-.5 0-.7.3-.3.3-1 1-1 2.300s.9 2.600 1.1 2.800c.1.2 1.900 3 4.700 4.100 2.300.9 2.800.7 3.300.7.5-.1 1.600-.7 1.800-1.300.2-.6.2-1.200.2-1.300-.1-.1-.3-.2-.5-.3l-1.900-.9c-.3-.1-.5-.1-.7.1l-.8 1c-.1.2-.3.2-.5.1-.3-.1-1.200-.4-2.200-1.400-.8-.7-1.400-1.600-1.500-1.900-.2-.3 0-.4.1-.6l.4-.5.3-.5c.1-.2 0-.4 0-.5l-.9-2.100c-.2-.5-.4-.5-.6-.5Z"/></svg><span>${T.waBtn}</span></a>
+ <a class="call" href="tel:${tel()}" aria-label="${T.callBtn}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3h3l1.500 4.200-2 1.500a12 12 0 0 0 6.200 6.200l1.500-2L21 14.400v3A3.600 3.600 0 0 1 17.400 21 14.400 14.400 0 0 1 3 6.600 3.600 3.600 0 0 1 6.600 3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span>${T.callBtn}</span></a>`;
 }
 function currentTheme(){const a=document.documentElement.getAttribute("data-theme");if(a)return a;return matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}
 function toggleTheme(){const n=currentTheme()==="dark"?"light":"dark";document.documentElement.setAttribute("data-theme",n);store.set("mhd-theme",n);}
@@ -236,6 +274,8 @@ function vHome(){
  <section class="band sect"><div class="wrap"><div class="head"><div><p class="eyebrow">${T.secEyebrow}</p><h2>${T.secTitle}</h2></div><p class="lead">${T.secLead}</p></div>${sectionSvg()}</div></section>
  <section class="band"><div class="wrap"><div class="head"><div><p class="eyebrow">${T.svEyebrow}</p><h2>${T.svTitle}</h2></div><div class="side"><a class="tlink" href="#services">${T.svAll} →</a></div></div>
   <div class="svc">${[1,2,3].map(i=>`<div><svg viewBox="0 0 40 40"><path d="${SVG_ICONS[i-1]}"/></svg><h3>${T["s"+i+"h"]}</h3><p>${T["s"+i+"p"]}</p></div>`).join("")}</div></div></section>
+ <section class="band sect"><div class="wrap"><div class="head"><div><p class="eyebrow">${T.nNews}</p><h2>${T.nwHome}</h2></div><div class="side"><a class="tlink" href="#news">${T.nwAll} →</a></div></div>
+  <div class="cards news">${posts().slice(0,3).map(pcard).join("")}</div></div></section>
  ${ctaBand()}`;
 }
 function vWork(){
@@ -258,6 +298,13 @@ function vProject(id){
  <section class="wrap pj-top"><div><p class="eyebrow"><a href="#work" style="text-decoration:none">← ${T.back}</a></p><h1>${L(p.name)}</h1><p class="lead">${L(p.lead)}</p>
    <div class="pj-body">${L(p.text).map(x=>`<p>${x}</p>`).join("")}</div></div>
   <dl class="facts">${facts.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join("")}</dl></section>
+ ${M.sketch.includes(p.cover)?`<section class="wrap" style="padding-top:clamp(32px,4vw,56px)"><p class="eyebrow" style="margin-bottom:16px">${T.baEyebrow}</p>
+  <div class="ba" id="ba" style="--p:50%"><img src="${img(p.cover)}" alt="${esc(L(p.name))}"><img class="sk" src="${img(p.cover+"-sk")}" alt="">
+   <span class="lb l">${T.baDraw}</span><span class="lb r">${T.baPhoto}</span><span class="bar" aria-hidden="true"><i></i></span>
+   <input type="range" min="0" max="100" value="50" step="0.5" aria-label="${esc(T.baAria)}"></div><p class="note">${T.baNote}</p></section>`:""}
+ ${M.materials.pid===p.id?`<section class="wrap" style="padding-top:clamp(32px,4vw,56px)"><p class="eyebrow">${T.mtEyebrow}</p><h2 style="margin:12px 0 20px;font-size:clamp(24px,2.6vw,34px)">${T.mtTitle}</h2>
+  <div class="mat"><div class="mtabs" role="group" aria-label="${esc(T.mtTitle)}">${M.materials.list.map((m,k)=>`<button class="chip" type="button" data-m="${k}" aria-pressed="${k===0}">${L(m.n)}</button>`).join("")}</div>
+   <div class="mstage">${M.materials.list.map((m,k)=>`<img src="${img(m.img)}" alt="${esc(L(m.n))}"${k===0?' class="on"':""}>`).join("")}</div></div><p class="note">${T.mtNote}</p></section>`:""}
  <section class="wrap band" style="padding-top:clamp(32px,4vw,56px)"><p class="eyebrow" style="margin-bottom:16px">${T.gal}</p>
   <div class="gal">${p.gallery.map((g,k)=>`<button type="button" data-k="${k}" aria-label="${esc(L(p.name))}, ${T.photoOf} ${k+1}"><img src="${img(g)}" alt="" loading="lazy"></button>`).join("")}</div>
   ${p.lab?`<div class="callout"><p>${T.pjLight}</p><a class="btn" href="#light" data-lab="${p.id}">${T.pjLightBtn} <span class="ar">→</span></a></div>`:""}
@@ -301,11 +348,34 @@ function vJoin(){
  <p class="note" style="font-size:16px">${T.jNote} <a href="mailto:${D.contact.email}"><b>${D.contact.email}</b></a></p></section>
  <section class="wrap" style="padding-bottom:clamp(48px,7vw,104px)"><div class="split"><img src="${img("stepantsminda1")}" alt="${esc(L(P("stepantsminda").name))}"><img src="${img("registry6")}" alt="${esc(L(P("registry").name))}"></div></section>`;
 }
+const posts=()=>M.posts.slice().sort((x,y)=>y.d.localeCompare(x.d));
+const pcard=n=>`<a class="card" href="#n-${n.id}"><div class="pic"><img src="${img(n.cover)}" alt="" loading="lazy"></div>
+ <div class="meta"><span>${T.kd[n.kind]}</span><span>${L(n.date)}</span></div><h3>${L(n.title)}</h3><p class="pl">${L(n.text)[0]}</p></a>`;
+function vPartners(){
+ const row=x=>`<div class="rowi"><h3><span class="ph">${L(x.r)}</span>${L(x.n)}</h3><p>${L(x.t)}${x.to?` <a class="tlink" style="white-space:nowrap" href="${x.to}">${T.paSee} →</a>`:""}</p></div>`;
+ return `<section class="wrap phead"><p class="eyebrow">${T.nPartners}</p><h1>${T.paTitle}</h1><p class="lead">${T.paLead}</p></section>
+ <section class="band" style="padding-top:0"><div class="wrap two"><div class="sticky"><h2>${T.paClients}</h2></div><div class="rows">${M.partners.clients.map(row).join("")}</div></div></section>
+ <section class="band sect"><div class="wrap two"><div class="sticky"><h2>${T.paPartners}</h2></div><div class="rows">${M.partners.partners.map(row).join("")}</div></div>
+  <div class="wrap"><p class="note">${T.paNote}</p></div></section>
+ <section class="band cta-band"><div class="wrap in"><div><h2>${T.paJoinT}</h2><p>${T.paJoinP}</p></div><a class="btn" href="#join">${T.paJoinB} <span class="ar">→</span></a></div></section>`;
+}
+function vNews(){
+ return `<section class="wrap phead"><p class="eyebrow">${T.nNews}</p><h1>${T.nwTitle}</h1><p class="lead">${T.nwLead}</p></section>
+ <section class="wrap" style="padding-bottom:clamp(48px,7vw,112px)"><div class="cards news">${posts().map(pcard).join("")}</div></section>${ctaBand()}`;
+}
+function vPost(id){
+ const all=posts(),n=all.find(x=>x.id===id);if(!n)return vNews();
+ const i=all.indexOf(n),pv=all[(i-1+all.length)%all.length],nx=all[(i+1)%all.length];
+ return `<section class="wrap phead post"><p class="eyebrow"><a href="#news" style="text-decoration:none">← ${T.nwBack}</a> &nbsp;·&nbsp; ${T.kd[n.kind]} &nbsp;·&nbsp; ${L(n.date)}</p><h1>${L(n.title)}</h1></section>
+ <section class="wrap post" style="padding-bottom:clamp(48px,7vw,104px)"><img class="pimg" src="${img(n.cover)}" alt="">
+  <div class="pj-body">${L(n.text).map(x=>`<p>${x}</p>`).join("")}<p><a class="btn" href="${n.to}">${T.nwOpen} <span class="ar">→</span></a></p></div>
+  <div class="pn" style="margin-top:clamp(32px,4vw,56px)"><a href="#n-${pv.id}"><span>← ${T.prev.split(" ")[0]}</span><b>${L(pv.title)}</b></a><a href="#n-${nx.id}"><span>${T.next.split(" ")[0]} →</span><b>${L(nx.title)}</b></a></div></section>`;
+}
 function vContact(){
  const c=D.contact;
  return `<section class="wrap phead"><p class="eyebrow">${T.cEyebrow}</p><h1>${T.cTitle}</h1><p class="lead">${T.cLead}</p></section>
  <section class="wrap cgrid" style="padding-bottom:clamp(48px,7vw,112px)">
-  <dl class="clist"><div><dt>${T.cEmail}</dt><dd><a href="mailto:${c.email}">${c.email}</a></dd></div><div><dt>${T.cPhone}</dt><dd><a href="tel:${c.phone.replace(/\s/g,"")}">${c.phone}</a></dd></div>
+  <dl class="clist"><div><dt>${T.cEmail}</dt><dd><a href="mailto:${c.email}">${c.email}</a></dd></div><div><dt>${T.cPhone}</dt><dd><a href="tel:${tel()}">${c.phone}</a></dd></div>
    <div><dt>${T.cOffice}</dt><dd>${T.cCity}</dd></div><div><dt>${T.cWeb}</dt><dd><a href="${c.webUrl}" target="_blank" rel="noopener">${c.web}</a></dd></div>
    <div><dt>Architizer</dt><dd><a href="${c.architizer}" target="_blank" rel="noopener">architizer.com/firms/mhd-group</a></dd></div><div><dt>Facebook</dt><dd><a href="${c.facebook}" target="_blank" rel="noopener">MHD Group</a></dd></div></dl>
   <form class="form" id="brief" novalidate><h3>${T.fmTitle}</h3>
@@ -385,6 +455,8 @@ function lbShow(k){lbK=(k+lbList.length)%lbList.length;$("#lbi").src=img(lbList[
 function bindProject(id){
  const p=P(id);if(!p)return bindWork();lbList=p.gallery;lbName=L(p.name);
  $$(".gal button").forEach(b=>b.onclick=()=>{lbShow(+b.dataset.k);$("#lb").showModal();});
+ const ba=$("#ba");if(ba)ba.querySelector("input").oninput=e=>ba.style.setProperty("--p",e.target.value+"%");
+ $$(".mtabs .chip").forEach(b=>b.onclick=()=>{$$(".mtabs .chip").forEach(x=>x.setAttribute("aria-pressed",x===b));$$(".mstage img").forEach((im,k)=>im.classList.toggle("on",k===+b.dataset.m));});
  const l=$("[data-lab]");if(l)l.onclick=()=>{st.lab.pid=l.dataset.lab;st.lab.orig=false;st.lab.real=false;};
 }
 function bindJoin(){$$("[data-who]").forEach(a=>a.onclick=()=>{st.who=+a.dataset.who;});}
@@ -406,17 +478,20 @@ function bindContact(){
 }
 
 /* ---------- router ---------- */
-const TITLES={home:"nHome",work:"nWork",light:"nLight",studio:"nStudio",services:"nSvc",join:"nJoin",contact:"nContact"};
+const TITLES={home:"nHome",work:"nWork",light:"nLight",studio:"nStudio",services:"nSvc",partners:"nPartners",news:"nNews",join:"nJoin",contact:"nContact"};
 let lastRoute=null;
-function route(){const h=(location.hash||"#home").slice(1);if(TITLES[h])return h;if(h.startsWith("p-")&&P(h.slice(2)))return h;return "home";}
+function route(){const h=(location.hash||"#home").slice(1);if(TITLES[h])return h;if(h.startsWith("p-")&&P(h.slice(2)))return h;if(h.startsWith("n-")&&M.posts.some(x=>x.id===h.slice(2)))return h;return "home";}
 function render(scroll){
  const r=route();stopPlay();cancelAnimationFrame(fxRaf);
- header(r);footer();const v=$("#view");
+ header(r);footer();fab();const v=$("#view");
  if(r==="home"){v.innerHTML=vHome();teaser();}
  else if(r==="work"){v.innerHTML=vWork();bindWork();}
  else if(r==="light"){v.innerHTML=vLight();bindLight();}
  else if(r==="studio")v.innerHTML=vStudio();
  else if(r==="services")v.innerHTML=vServices();
+ else if(r==="partners")v.innerHTML=vPartners();
+ else if(r==="news")v.innerHTML=vNews();
+ else if(r.startsWith("n-"))v.innerHTML=vPost(r.slice(2));
  else if(r==="join"){v.innerHTML=vJoin();bindJoin();}
  else if(r==="contact"){v.innerHTML=vContact();bindContact();}
  else{v.innerHTML=vProject(r.slice(2));bindProject(r.slice(2));}

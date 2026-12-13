@@ -16,3 +16,10 @@ It is a static site with no build step. Open `index.html` through any web server
 To add or edit a project, change its entry in `data.js` and put its photos in `img/`.
 
 Photographs: MHD Group.
+
+## Added features
+
+- `content.js` holds the partners list, the ten news posts, the list of cover photos that have a line drawing, and the material sample.
+- Drawing/photo slider on project pages: `img/<cover>-sk.jpg` is a line drawing generated from the cover photo. Replace those files with real sketches or renders of the same size.
+- Material sample on the villa page: `img/villa-mat-stone|wood|plaster.jpg`. Stone is the studio's render; wood and plaster are recoloured copies.
+- Floating WhatsApp and Call now buttons read one value: `contact.phone` in `data.js`.

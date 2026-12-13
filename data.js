@@ -3,7 +3,7 @@
 window.MHD = {
 contact: {
   email: "architectsmhdgroup@gmail.com",
-  phone: "+995 97990929",            /* as listed on Architizer; confirm the digits with the studio */
+  phone: "+995 97990929",            /* CHANGE THE NUMBER HERE ONLY. It feeds the Call now button, the WhatsApp button, the footer and the contact page. As listed on Architizer; it looks one digit short, confirm with the studio. */
   web: "mhd.ge",
   webUrl: "https://mhd.ge",
   facebook: "https://www.facebook.com/share/1CG4XP5QCV/",
