@@ -41,21 +41,22 @@ html[lang=ka] .eyebrow{font-stretch:100%;letter-spacing:.08em}
 .hbar{display:flex;align-items:center;gap:20px;height:68px}
 .logo{display:flex;align-items:center;color:var(--ink);text-decoration:none;flex:none}
 .mark{height:44px;width:auto}
-.nav{display:flex;gap:clamp(14px,2vw,28px);margin-left:auto}
-.nav a{font:550 15px/1 var(--disp);text-decoration:none;color:var(--mut);padding:8px 0;border-bottom:2px solid transparent}
+.nav{display:grid;grid-template-columns:92px 82px 66px 110px 136px 86px;column-gap:clamp(4px,.8vw,12px);justify-items:center;margin-left:auto;margin-right:auto}
+.nav a{white-space:nowrap;font:550 15px/1 var(--disp);text-decoration:none;color:var(--mut);padding:8px 0;border-bottom:2px solid transparent}
+html[lang=ka] .nav a{font-size:14px}
 .nav a:hover{color:var(--ink)}
 .nav a[aria-current=page]{color:var(--ink);border-bottom-color:var(--acc)}
 .lang{display:flex;border:1px solid var(--line);flex:none}
 .lang button{font:650 13px/1 var(--disp);background:none;color:var(--mut);border:0;padding:0 11px;height:38px;min-width:44px;cursor:pointer}
 .lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.hcta{flex:none;min-height:40px;padding:0 16px;font-size:14px}
+.hcta{flex:none;min-height:40px;padding:0 10px;font-size:14px;width:164px;justify-content:center;text-align:center;white-space:nowrap}
 .menu{display:none;margin-left:auto;width:44px;height:44px;border:1px solid var(--line);background:none;cursor:pointer;align-items:center;justify-content:center}
 .menu span,.menu span::before,.menu span::after{display:block;width:18px;height:2px;background:var(--ink);content:"";position:relative}
 .menu span::before{position:absolute;top:-6px}.menu span::after{position:absolute;top:6px}
-@media(max-width:1020px){
+@media(max-width:1300px){
  .menu{display:flex}.hcta{display:none}
- .nav{display:none;position:absolute;left:0;right:0;top:68px;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line);padding:8px var(--gut) 20px}
- .nav.open{display:flex}.nav a{padding:14px 0;border-bottom:1px solid var(--line);font-size:17px}
+ .nav{display:none;position:absolute;left:0;right:0;top:68px;grid-template-columns:minmax(0,1fr);justify-items:stretch;margin:0;gap:0;background:var(--bg);border-bottom:1px solid var(--line);padding:8px var(--gut) 20px}
+ .nav.open{display:grid}.nav a,html[lang=ka] .nav a{padding:14px 0;border-bottom:1px solid var(--line);font-size:17px}
  .nav a[aria-current=page]{border-bottom-color:var(--line);color:var(--acc-ink)}
 }
 
@@ -320,3 +321,12 @@ dialog#lb::backdrop{background:rgba(5,6,7,.93)}
 .lbx:hover,.lbn:hover{background:#fff;color:#111}
 .note{font-size:13.5px;color:var(--mut);margin-top:22px;max-width:80ch}
 .night .note{color:#8f8d88}
+
+/* Georgian words are longer: smaller display sizes and wider measures keep the same line count as English */
+html[lang=ka] h1{font-size:clamp(30px,4.3vw,60px)}
+html[lang=ka] h2{font-size:clamp(26px,3.2vw,44px)}
+html[lang=ka] .hero h1{max-width:20ch}
+html[lang=ka] .phead h1{font-size:clamp(30px,4vw,56px);max-width:26ch}
+html[lang=ka] .pj-top h1{font-size:clamp(28px,3.6vw,50px)}
+html[lang=ka] .cta-band h2{max-width:24ch}
+html[lang=ka] .lead{font-size:clamp(17px,1.35vw,19px)}
