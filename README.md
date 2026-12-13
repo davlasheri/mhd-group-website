@@ -8,12 +8,12 @@ It is a static site with no build step. Open `index.html` through any web server
 | --- | --- |
 | `index.html` | Page shell |
 | `site.css` | All styles |
-| `data.js` | All content: projects, team, contacts, in English and Georgian |
+| `content.js` | All content and interface texts, in English and Georgian |
 | `app.js` | Pages, navigation, language and theme switch, enquiry builder |
 | `light.js` | Light study: simulated season and time of day on real photos (WebGL) |
 | `img/` | Project photographs and the masks used by the light study |
 
-To add or edit a project, change its entry in `data.js` and put its photos in `img/`.
+To add or edit a project, use the admin panel, or change its entry in `content.js` and put its photos in `img/`.
 
 Photographs: MHD Group.
 
