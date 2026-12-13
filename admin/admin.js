@@ -55,6 +55,21 @@ async function publish(){
  catch(e){S.msg=e.status===409||e.status===422?"Someone else changed the site since you opened this page. Reload the page and repeat your edit.":"Could not publish: "+e.message;S.msgKind="err";}
  paintStatus();
 }
+/* ---------- password sign-in: the password unlocks an encrypted copy of the token kept in admin/key.json ---------- */
+const ITER=600000,MINPW=10,KEYFILE="admin/key.json";
+const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join(""),unhex=t=>Uint8Array.from(t.match(/../g).map(x=>parseInt(x,16)));
+async function derive(pw,salt,iter){const k=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveKey"]);
+ return crypto.subtle.deriveKey({name:"PBKDF2",salt,iterations:iter,hash:"SHA-256"},k,{name:"AES-GCM",length:256},false,["encrypt","decrypt"]);}
+async function lock(token,pw,repo){const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
+ const ct=await crypto.subtle.encrypt({name:"AES-GCM",iv},await derive(pw,salt,ITER),new TextEncoder().encode(token));return {v:1,iter:ITER,salt:hex(salt),iv:hex(iv),ct:hex(ct),repo};}
+async function unlock(key,pw){const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:unhex(key.iv)},await derive(pw,unhex(key.salt),key.iter),unhex(key.ct));return new TextDecoder().decode(pt);}
+async function fetchKey(){
+ for(const u of ["key.json","https://raw.githubusercontent.com/"+DEF_REPO+"/main/"+KEYFILE]){try{const r=await fetch(u,{cache:"no-store"});if(r.ok){const k=await r.json();if(k&&k.ct&&k.salt&&k.iv)return k;}}catch(e){}}
+ return null;}
+async function saveKey(pw){
+ const body={message:"Set the admin panel password",content:btoa(JSON.stringify(await lock(S.token,pw,S.repo))),branch:S.branch};
+ try{body.sha=(await gh("/contents/"+KEYFILE+"?ref="+encodeURIComponent(S.branch))).sha;}catch(e){if(e.status!==404)throw e;}
+ await gh("/contents/"+KEYFILE,{method:"PUT",body});}
 /* ---------- photos ---------- */
 const src=n=>S.fresh[n]||(DEMO?"../img/"+n+".jpg":"https://raw.githubusercontent.com/"+S.repo+"/"+S.branch+"/img/"+n+".jpg");
 function shrink(file){return new Promise((ok,no)=>{const im=new Image(),u=URL.createObjectURL(file);
@@ -113,7 +128,7 @@ const linkOpts=()=>[["","No link"],["#work","Page: Projects"],["#light","Page: S
 const langHead=()=>h("div",{class:"bi"},h("div"),h("div",{class:"lg",text:"ENGLISH"}),h("div",{class:"lg",text:"ქართული"}));
 
 /* ---------- sections ---------- */
-const SECTIONS=[["general","Contacts and home page"],["projects","Projects"],["news","News"],["partners","Partners"],["team","Team"],["texts","All site texts"],["photos","Photos"]];
+const SECTIONS=[["general","Contacts and home page"],["projects","Projects"],["news","News"],["partners","Partners"],["team","Team"],["texts","All site texts"],["photos","Photos"],["password","Password"]];
 function secGeneral(){
  const c=S.C.contact,g=S.C.settings,po=projOpts();
  return [h("h2",{text:"Contacts and home page"}),h("p",{class:"hint",text:"The phone number here feeds the Call now button, the WhatsApp button, the footer and the contact page."}),
@@ -192,7 +207,15 @@ function secPhotos(){
   h("p",{class:"hint",text:"Photos are resized to 1800 pixels and saved as JPEG as soon as you upload them. Use them from a project, a post or the home page settings. "+S.images.length+" photos."}),
   h("div",{class:"grid"},S.images.map(n=>h("button",{type:"button",title:n,style:"cursor:default"},h("img",{src:src(n),alt:"",loading:"lazy"}),h("span",{text:n}))))];
 }
-const VIEW={general:secGeneral,projects:secProjects,news:secNews,partners:secPartners,team:secTeam,texts:secTexts,photos:secPhotos};
+function secPassword(){
+ const a=h("input",{type:"password",autocomplete:"new-password","aria-label":"New password"}),b=h("input",{type:"password",autocomplete:"new-password","aria-label":"Repeat the password"}),out=h("p",{role:"status"});
+ const go=async()=>{out.className="err";if(a.value.length<MINPW){out.textContent="Use at least "+MINPW+" characters.";return;}if(a.value!==b.value){out.textContent="The two passwords are different.";return;}
+  if(DEMO){out.className="hint";out.textContent="Demo mode: nothing was saved.";return;}
+  out.className="hint";out.textContent="Saving…";try{await saveKey(a.value);a.value=b.value="";out.textContent="Password saved. It works on any computer in one to two minutes.";}catch(e){out.className="err";out.textContent="Could not save: "+e.message;}};
+ return [h("h2",{text:"Password"}),h("p",{class:"hint",text:"Set or change the password for signing in to this panel. A longer password is safer: the locked key is stored with the site, so a short password could be guessed."}),
+  h("form",{class:"card",style:"max-width:460px",onsubmit:e=>{e.preventDefault();go();}},fld("New password (at least "+MINPW+" characters)",a),fld("Repeat the password",b),h("button",{class:"btn",type:"submit"},"Save password"),out)];
+}
+const VIEW={password:secPassword,general:secGeneral,projects:secProjects,news:secNews,partners:secPartners,team:secTeam,texts:secTexts,photos:secPhotos};
 
 /* ---------- shell ---------- */
 function paintStatus(){const s=$("#status");if(!s)return;s.className="status"+(S.msgKind==="err"?" dirty":S.msgKind==="ok"?" ok":S.dirty?" dirty":"");
@@ -205,25 +228,41 @@ function shell(){
   h("div",{class:"shell"},h("nav",{class:"side","aria-label":"Sections"},SECTIONS.map(([k,t])=>h("button",{type:"button","data-s":k,onclick:()=>{S.sec=k;S.sel=null;paint();scrollTo(0,0);}},t))),h("main",{class:"main",id:"main"})));
  paint();
 }
-function login(err){
+let KEY=null;
+function tokenHelp(){return [h("p",{class:"hint",text:"How to get a token, once:"}),h("ol",{},h("li",{},"Open ",h("a",{href:"https://github.com/settings/personal-access-tokens/new",target:"_blank",rel:"noopener"},"github.com/settings/personal-access-tokens/new"),"."),
+   h("li",{text:"Repository access: Only select repositories, then choose mhd-group-website."}),h("li",{text:"Permissions, Repository permissions, Contents: Read and write."}),h("li",{text:"Expiration: pick the longest option offered. When the token expires, repeat this setup."}),h("li",{text:"Generate the token, copy it and paste it above."}))];}
+function login(err,forceToken){
+ if(KEY&&!forceToken)return pwLogin(err);
  const tok=h("input",{type:"password",autocomplete:"off",placeholder:"github_pat_…","aria-label":"GitHub token"}),repo=h("input",{value:S.repo,"aria-label":"Repository"}),keep=h("input",{type:"checkbox",checked:true,style:"width:auto;min-height:0"});
- const go=async()=>{S.token=tok.value.trim();S.repo=repo.value.trim()||DEF_REPO;if(!S.token)return login("Paste your token first.");await start(keep.checked);};
- $("#app").replaceChildren(h("form",{class:"login",onsubmit:e=>{e.preventDefault();go();}},h("h1",{text:"MHD Group admin"}),
-  h("p",{text:"Sign in with a GitHub token for the website repository. The token stays in this browser and is sent only to GitHub."}),
-  fld("GitHub token",tok),fld("Repository",repo),h("label",{style:"display:flex;gap:8px;align-items:center"},keep,"Remember me on this computer"),
-  err?h("p",{class:"err",role:"alert",text:err}):null,h("button",{class:"btn pri",type:"submit"},"Sign in"),
-  h("p",{class:"hint",text:"How to get a token, once:"}),h("ol",{},h("li",{},"Open ",h("a",{href:"https://github.com/settings/personal-access-tokens/new",target:"_blank",rel:"noopener"},"github.com/settings/personal-access-tokens/new"),"."),
-   h("li",{text:"Repository access: Only select repositories, then choose mhd-group-website."}),h("li",{text:"Permissions, Repository permissions, Contents: Read and write."}),h("li",{text:"Generate the token, copy it and paste it above."}))));
+ const pw=h("input",{type:"password",autocomplete:"new-password","aria-label":"Choose a password"});
+ const go=async()=>{S.token=tok.value.trim();S.repo=repo.value.trim()||DEF_REPO;if(!S.token)return login("Paste your token first.",true);
+  if(pw.value&&pw.value.length<MINPW)return login("The password needs at least "+MINPW+" characters.",true);await start(keep.checked,pw.value,true);};
+ $("#app").replaceChildren(h("form",{class:"login",onsubmit:e=>{e.preventDefault();go();}},h("h1",{text:KEY?"Sign in with a token":"MHD Group admin: first-time setup"}),
+  h("p",{text:KEY?"Use this if you forgot the password. You can set a new password here.":"Do this once. Paste a GitHub token and choose a password. After that you sign in with the password only."}),
+  fld("GitHub token",tok),fld(KEY?"New password (optional)":"Choose a password (at least "+MINPW+" characters)",pw),fld("Repository",repo),h("label",{style:"display:flex;gap:8px;align-items:center"},keep,"Remember me on this computer"),
+  err?h("p",{class:"err",role:"alert",text:err}):null,h("button",{class:"btn pri",type:"submit"},KEY?"Sign in":"Set up and sign in"),
+  KEY?h("button",{class:"btn ghost",type:"button",onclick:()=>login()},"Back to password sign-in"):null,tokenHelp()));
 }
-async function start(keep){
+function pwLogin(err){
+ const pw=h("input",{type:"password",autocomplete:"current-password","aria-label":"Password",autofocus:true}),keep=h("input",{type:"checkbox",checked:true,style:"width:auto;min-height:0"});
+ const go=async()=>{if(!pw.value)return;$("#app").replaceChildren(h("p",{style:"padding:40px",text:"Checking the password…"}));
+  try{S.token=await unlock(KEY,pw.value);S.repo=KEY.repo||DEF_REPO;}catch(e){return pwLogin("Wrong password.");}
+  await start(keep.checked);};
+ $("#app").replaceChildren(h("form",{class:"login",onsubmit:e=>{e.preventDefault();go();}},h("h1",{text:"MHD Group admin"}),fld("Password",pw),
+  h("label",{style:"display:flex;gap:8px;align-items:center"},keep,"Remember me on this computer"),err?h("p",{class:"err",role:"alert",text:err}):null,
+  h("button",{class:"btn pri",type:"submit"},"Sign in"),h("button",{class:"btn ghost",type:"button",onclick:()=>login(null,true)},"Forgot the password? Sign in with a token")));
+}
+async function start(keep,newPw,viaToken){
  $("#app").replaceChildren(h("p",{style:"padding:40px",text:"Loading the site content…"}));
- try{await loadAll();if(keep&&!DEMO)ls.set("mhd-admin",JSON.stringify({token:S.token,repo:S.repo}));shell();}
- catch(e){login(e.status===401?"GitHub did not accept this token. Check that it was copied whole and has not expired.":e.status===404?"The token cannot see the repository "+S.repo+".":"Could not load: "+e.message);}
+ try{await loadAll();if(keep&&!DEMO)ls.set("mhd-admin",JSON.stringify({token:S.token,repo:S.repo}));shell();
+  if(newPw&&!DEMO){try{await saveKey(newPw);S.msg="Password saved. It works on any computer in one to two minutes.";S.msgKind="ok";}catch(e){S.msg="Signed in, but the password was not saved: "+e.message;S.msgKind="err";}paintStatus();}}
+ catch(e){login(e.status===401&&!viaToken&&KEY?"The saved key no longer works. It may have expired. Sign in with a new token and set the password again.":e.status===401?"GitHub did not accept this token. Check that it was copied whole and has not expired.":e.status===404?"The token cannot see the repository "+S.repo+".":"Could not load: "+e.message,viaToken);}
 }
 $("#pk-x").onclick=()=>$("#picker").close();$("#pk-q").oninput=paintPicker;
 $("#pk-up").onchange=async e=>{const d=await upload([...e.target.files]);e.target.value="";paintPicker();if(d.length===1){$("#picker").close();pickCb&&pickCb(d[0]);}};
 window.addEventListener("beforeunload",e=>{if(S.dirty&&!DEMO){e.preventDefault();e.returnValue="";}});
 const hs=location.hash.slice(1).split("/");if(VIEW[hs[0]]){S.sec=hs[0];if(hs[1]!=null&&hs[1]!=="")S.sel=+hs[1];if(hs[0]==="texts"&&hs[1])S.grp=+hs[1],S.sel=null;}
 if(DEMO){const sc=document.createElement("script");sc.src="../content.js";sc.onload=()=>start(false);document.head.append(sc);}
-else{let saved=null;try{saved=JSON.parse(ls.get("mhd-admin"));}catch(e){}if(saved&&saved.token){S.token=saved.token;S.repo=saved.repo||DEF_REPO;start(true);}else login();}
+else{let saved=null;try{saved=JSON.parse(ls.get("mhd-admin"));}catch(e){}
+ fetchKey().then(k=>{KEY=k;if(saved&&saved.token){S.token=saved.token;S.repo=saved.repo||DEF_REPO;start(true);}else login();});}
 })();

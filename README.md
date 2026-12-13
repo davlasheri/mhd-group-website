@@ -29,3 +29,4 @@ Photographs: MHD Group.
 - `admin/` is a static admin panel. Open `<site address>/admin/`, sign in with a GitHub fine-grained token (Contents: Read and write on this repository) and edit texts, projects, news, partners, team, contacts and photos. Publish commits `content.js` to this repository; the site updates after GitHub Pages rebuilds.
 - `content.js` now holds all content, including every interface text in English and Georgian (`strings`) and the home page settings (`settings`). `data.js` is gone.
 - `admin/?demo` opens the panel with the current content and saves nothing.
+- Password sign-in: on first setup the panel encrypts the token with a password you choose (AES-GCM, PBKDF2) and saves it as `admin/key.json`. Later sign-ins need only the password. The file is public, so the password must be long.
