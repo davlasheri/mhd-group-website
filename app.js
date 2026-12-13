@@ -1,183 +1,9 @@
 /* app.js: views, routing, language, theme, light study, enquiry builder. */
 (function(){
 "use strict";
-const D=window.MHD, $=(s,r)=> (r||document).querySelector(s), $$=(s,r)=>[...(r||document).querySelectorAll(s)];
+const D=window.MHD_CONTENT, $=(s,r)=> (r||document).querySelector(s), $$=(s,r)=>[...(r||document).querySelectorAll(s)];
 const store={get(k){try{return localStorage.getItem(k);}catch(e){return null;}},set(k,v){try{localStorage.setItem(k,v);}catch(e){}}};
-const S={
-en:{
- nHome:"Home",nWork:"Projects",nLight:"Seasons",nStudio:"Studio",nSvc:"Services",nJoin:"Join us",nContact:"Contact",start:"Start a project",
- theme:"Switch between light and dark",menu:"Menu",
- nPartners:"Partners",nNews:"News",
- baEyebrow:"Drawing and building",baDraw:"Drawing",baPhoto:"Photo",baAria:"Move between drawing and photo",
- baNote:"Drag the handle to compare. This line drawing is generated from the photograph as a placeholder. The studio's own sketches or renders will replace it.",
- mtEyebrow:"Material sample",mtTitle:"See the facade in another material",
- mtNote:"Stone is the studio's own visualisation. Wood and plaster are recoloured by computer to show the idea. For a real project the studio would render each option.",
- paTitle:"The people and institutions we build with",
- paLead:"Public clients, private clients and the engineers who work on our projects. Only names already published with our projects are listed.",
- paClients:"Clients",paPartners:"Partners and recognition",paSee:"See the work",
- paNote:"Logos will be added when the studio confirms them with each organisation.",
- paJoinT:"Want to work with us?",paJoinP:"Engineers, consultants, suppliers and architects are welcome.",paJoinB:"How to join",
- nwTitle:"Projects, recognition and notes from the studio",
- nwLead:"Ten short posts about our buildings. An exact date is given where one is published. The rest carry the year of the project.",
- kd:{award:"Recognition",project:"Project",idea:"Note",site:"Website"},
- nwBack:"All news",nwOpen:"See more",nwHome:"Latest news",nwAll:"All news",
- waBtn:"WhatsApp",callBtn:"Call now",
- hEyebrow:"Architecture and interiors · Tbilisi · since 2012",hTitle:"Buildings shaped by where they stand",
- hLead:"MHD Group designs homes, workplaces and public buildings across Georgia, from the Black Sea coast to the high Caucasus.",
- hSee:"See the projects",hCap:"Public Service Hall, Gldani, 2024",
- f1:"the year the studio started work",f2:"public buildings built for the Ministry of Justice and local communities",f3:"altitude of our highest building, in Stepantsminda",f4:"of Zestaponi hall's electricity comes from its own roof",
- selEyebrow:"Selected work",selTitle:"Public halls, offices and homes",all:"All projects",
- secEyebrow:"Section through Georgia, west to east",secTitle:"From sea level to 1,740 m",
- secLead:"Each site sets its own rules for wind, snow, sun and stone. The drawing places every building at the altitude of its town.",
- sea:"Black Sea",tbl:"Tbilisi",n3:"3 projects",
- ltEyebrow:"Seasons and light",ltTitle:"See a real building through the year",
- ltLead:"Pick one of six built projects, choose a season and move the sun from first light to late evening. The photograph is real. The light is simulated.",
- ltOpen:"See it through the seasons",
- svEyebrow:"What we do",svTitle:"From the first sketch to the finished interior",svAll:"All services",
- ctaTitle:"Have a site, a brief or an idea?",ctaLead:"Tell us what you plan to build. We reply to every enquiry.",ctaBtn:"Write to us",
- wEyebrow:"Projects",wTitle:"Fourteen projects, ten of them built public buildings",wLead:"Filter by kind of building. Every photograph is of the real project unless it is marked as a concept or visualisation.",
- fAll:"All",fBuilt:"Built only",shown:"shown",
- fLoc:"Location",fYear:"Year",fStatus:"Status",fType:"Type",fArea:"Area",fAlt:"Altitude",masl:"m above sea level",
- gal:"Photographs",prev:"Previous project",next:"Next project",back:"All projects",
- pjLight:"See this building in any season and at any hour.",pjLightBtn:"See it through the year",
- photoOf:"photo",credit:"Photographs and images: MHD Group, from the studio's Architizer profile and Facebook page.",
- lEyebrow:"Seasons and light",lTitle:"One building, four seasons, every hour",
- lLead:"Architecture is never seen in one light. Choose a project, pick a season and drag the time to watch it from dawn to night.",
- lProj:"Project",lSeason:"Season",lTime:"Time of day",spring:"Spring",summer:"Summer",autumn:"Autumn",winter:"Winter",
- pMorning:"Morning",pNoon:"Noon",pDusk:"Dusk",pEvening:"Evening",play:"Play a day",stop:"Stop",orig:"Original photo",realDusk:"Real dusk photo",
- tagSim:"Simulated light on a real photo",tagOrig:"Original photograph",tagReal:"Real photograph taken at dusk",
- sunrise:"Sunrise",sunset:"Sunset",inTbilisi:"Sun times for Tbilisi, mid-season",
- ph:{night:"Night",dawn:"Dawn",sunrise:"Sunrise",morning:"Morning",noon:"Midday",afternoon:"Afternoon",sunset:"Sunset",dusk:"Dusk"},
- t1h:"What is real",t1p:"The building, the site and the photograph. All six are built projects photographed for the studio. Press Original photo at any time to compare.",
- t2h:"What is simulated",t2p:"Sky colour, the height of the sun, interior lights after dark, snow, and foliage colour. Your browser recolours the photo live. Shadows stay as photographed.",
- t3h:"What comes next",t3p:"For new projects the studio can replace this with rendered views for each season and hour, so clients see their own building before it is built.",
- openPj:"Open project page",noGl:"Your browser cannot run the full simulation, so a simpler colour grade is shown.",
- stEyebrow:"Studio",stTitle:"A Tbilisi studio building across the whole country",
- stLead:"MHD Group is an architectural company working since 2012. Most of our commissions are homes. Our best-known buildings are public: halls and offices where people handle everyday services under one roof.",
- apTitle:"How we work",
- a1h:"The site decides",a1p:"In Khashuri one of the two floors is half sunk into the ground, so the hall does not rise too high above the main street.",
- a2h:"Public means open",a2p:"In Zestaponi and Terjola you can see through the building to the town and the courtyard behind it. A public hall should be easy to read from the street.",
- a3h:"Materials from the place",a3p:"Natural stone in Stepantsminda and Akhalkalaki, wood and stone in Tianeti. Materials that belong to the region and age well in its weather.",
- a4h:"Climate as a brief",a4p:"Rooftop solar gives Zestaponi 60% of its electricity. In Poti a double facade shelters the offices from sea wind and carries photovoltaic panels.",
- tmTitle:"Team",tmNote:"Projects are developed with structural engineers at Cubicon (lead engineer Saba Papashvili) and with MEP engineers. The Public Registry Office was designed with architect Marine Lazashvili and team members Ana Alpaidze and Elene Beridze.",
- rcTitle:"Recognition",rcLead:"Four buildings have been selected as featured projects by Architizer.",
- svTitle2:"Services",svLead:"One team for the building and its interior, working with engineers from concept to site.",
- s1h:"Architectural design",s1p:"Concept, sketch design, permit drawings and full working documentation.",s1l:["Site and brief analysis","Concept and 3D visualisation","Permit and working drawings"],
- s2h:"Interior design",s2p:"Interiors, furniture and lighting planned together with the architecture.",s2l:["Space planning","Materials, furniture, lighting","Detail drawings"],
- s3h:"Public and civic buildings",s3p:"Service halls, registry offices and community centres for public clients.",s3l:["Visitor and staff flows","Accessibility","Durable, low-maintenance materials"],
- s4h:"Private houses",s4p:"Houses and villas designed around the slope, the view and the way a family lives.",s4l:["Houses on sloped sites","Terraces and landscape","Interior fit-out"],
- s5h:"Workplaces",s5p:"Office buildings and office interiors with daylight, shelter and room to meet.",s5l:["Office buildings","Workplace interiors","Facade strategy"],
- s6h:"Coordination and site supervision",s6p:"We coordinate structure and building services and follow the work on site.",s6l:["Structural and MEP coordination","Energy and solar strategy","Author's supervision"],
- prTitle:"How a project runs",
- p1:"Brief and site",p1p:"We visit the site, study its slope, views, climate and neighbours, and agree the brief and budget with you.",
- p2:"Concept",p2p:"Massing, plans and first visualisations. You see how the building sits on the site before details are drawn.",
- p3:"Design and permits",p3p:"The design is developed with engineers and prepared for approval.",
- p4:"Working drawings",p4p:"Full documentation for construction, including interiors where we design them.",
- p5:"On site",p5p:"Author's supervision until the building is complete.",
- svNote:"This list is a draft based on the studio's published work. The studio will confirm the final scope of services.",
- jEyebrow:"Join us",jTitle:"For architects, designers and partners",
- jLead:"Good buildings are made by many hands. We are glad to hear from people who want to work with us, whether for one project or for years.",
- j1h:"Architects and designers",j1p:"We do not keep a fixed list of vacancies. Send your portfolio at any time and we will keep it on file.",j1l:["Portfolio as one PDF or a link","A short note on what you want to work on","Software you work in"],
- j2h:"Students and interns",j2p:"Internships on live projects, from concept models to working drawings.",j2l:["Your school and year","Portfolio or student projects","When you are available"],
- j3h:"Engineers and consultants",j3p:"Structural, MEP, energy, lighting, landscape and visualisation partners.",j3l:["Your discipline and team size","Completed projects","Typical timelines"],
- j4h:"Suppliers and manufacturers",j4p:"Facade systems, glazing, HPL, natural stone, timber, lighting and furniture.",j4l:["Product range and samples","Technical data and certificates","Projects where it is installed"],
- jBtn:"Write to us",jNote:"Send materials to",
- cEyebrow:"Contact",cTitle:"Let's talk about your project",cLead:"Tell us about your site, your brief and your timeline. Use the form to put your message together, then send it by email or Facebook.",
- cPhone:"Phone",cEmail:"Email",cWeb:"Website",cOffice:"Office",cCity:"Tbilisi, Georgia",
- fmTitle:"Build your message",fmWho:"I am",who:["A client","An architect or designer","An engineer or consultant","A supplier","Other"],
- fmName:"Your name",fmReach:"Your email or phone",fmKind:"Kind of project",kinds:["Not sure yet","Private house","Apartment or interior","Office or commercial","Public building","Other"],
- fmWhere:"Location of the site",fmSize:"Approximate size",fmSizePh:"for example 250 m²",fmWhen:"When do you want to start",whens:["As soon as possible","Within 3 months","Within a year","Just exploring"],
- fmMsg:"Anything else we should know",fmOut:"Your message",copy:"Copy message",copied:"Copied. Paste it into your email or Messenger.",copyFail:"Select the text above and copy it.",mail:"Open in email",fb:"Message on Facebook",
- mHello:"Hello MHD Group,",mIam:"I am writing as",mKind:"Project",mWhere:"Site",mSize:"Size",mWhen:"Start",mReach:"You can reach me at",
- fTag:"Architecture and interior design. Tbilisi, Georgia.",fSite:"Site",fTalk:"Contact",fFind:"Find us",rights:"All rights reserved."
-},
-ka:{
- nHome:"მთავარი",nWork:"პროექტები",nLight:"სეზონები",nStudio:"სტუდია",nSvc:"მომსახურება",nJoin:"თანამშრომლობა",nContact:"კონტაქტი",start:"პროექტის დაწყება",
- theme:"ნათელი და მუქი რეჟიმის გადართვა",menu:"მენიუ",
- nPartners:"პარტნიორები",nNews:"სიახლეები",
- baEyebrow:"ნახატი და შენობა",baDraw:"ნახატი",baPhoto:"ფოტო",baAria:"გადაადგილება ნახატსა და ფოტოს შორის",
- baNote:"შესადარებლად გადაადგილეთ სახელური. ეს ხაზოვანი ნახატი ფოტოდანაა გენერირებული და დროებითია. მას სტუდიის ესკიზები ან რენდერები ჩაანაცვლებს.",
- mtEyebrow:"მასალის ნიმუში",mtTitle:"ნახეთ ფასადი სხვა მასალით",
- mtNote:"ქვის ვარიანტი სტუდიის ვიზუალიზაციაა. ხე და ბათქაში კომპიუტერულად არის შეცვლილი, იდეის საჩვენებლად. რეალური პროექტისთვის თითოეულ ვარიანტს სტუდია ცალკე დაარენდერებს.",
- paTitle:"ვისთან ერთად ვაშენებთ",
- paLead:"საჯარო და კერძო დამკვეთები და ინჟინრები, რომლებიც ჩვენს პროექტებზე მუშაობენ. აქ მხოლოდ ის სახელებია, რომლებიც ჩვენს პროექტებთან ერთად უკვე გამოქვეყნებულია.",
- paClients:"დამკვეთები",paPartners:"პარტნიორები და აღიარება",paSee:"ნახეთ ნამუშევარი",
- paNote:"ლოგოები დაემატება მას შემდეგ, რაც სტუდია მათ გამოყენებას თითოეულ ორგანიზაციასთან შეათანხმებს.",
- paJoinT:"გსურთ ჩვენთან თანამშრომლობა?",paJoinP:"ველით ინჟინრებს, კონსულტანტებს, მომწოდებლებსა და არქიტექტორებს.",paJoinB:"როგორ შემოგვიერთდეთ",
- nwTitle:"პროექტები, აღიარება და სტუდიის ჩანაწერები",
- nwLead:"ათი მოკლე ჩანაწერი ჩვენი შენობების შესახებ. ზუსტი თარიღი მითითებულია იქ, სადაც ის გამოქვეყნებულია. დანარჩენზე პროექტის წელია.",
- kd:{award:"აღიარება",project:"პროექტი",idea:"ჩანაწერი",site:"ვებგვერდი"},
- nwBack:"ყველა სიახლე",nwOpen:"ვრცლად ნახვა",nwHome:"ბოლო სიახლეები",nwAll:"ყველა სიახლე",
- waBtn:"WhatsApp",callBtn:"დარეკვა",
- hEyebrow:"არქიტექტურა და ინტერიერი · თბილისი · 2012 წლიდან",hTitle:"არქიტექტურა, რომელსაც ადგილი კარნახობს",
- hLead:"MHD Group აპროექტებს საცხოვრებელ სახლებს, ოფისებსა და საჯარო შენობებს მთელ საქართველოში, შავი ზღვის სანაპიროდან კავკასიონის მთებამდე.",
- hSee:"ნახეთ პროექტები",hCap:"იუსტიციის სახლი, გლდანი, 2024",
- f1:"სტუდიის დაარსების წელი",f2:"აშენებული საჯარო შენობა სამინისტროსა და თემებისთვის",f3:"ჩვენი ყველაზე მაღალმთიანი შენობა, სტეფანწმინდაში",f4:"ელექტროენერგიისა ზესტაფონში სახურავის მზის პანელებიდან",
- selEyebrow:"რჩეული პროექტები",selTitle:"საჯარო შენობები, ოფისები და სახლები",all:"ყველა პროექტი",
- secEyebrow:"საქართველოს ჭრილი, დასავლეთიდან აღმოსავლეთისკენ",secTitle:"ზღვის დონიდან 1,740 მეტრამდე",
- secLead:"ყველა ადგილს თავისი პირობები აქვს: ქარი, თოვლი, მზე და ქვა. ნახაზზე თითოეული შენობა თავისი ქალაქის სიმაღლეზეა ნაჩვენები.",
- sea:"შავი ზღვა",tbl:"თბილისი",n3:"3 პროექტი",
- ltEyebrow:"სეზონები და განათება",ltTitle:"ნახეთ ნამდვილი შენობა წლის ყველა დროს",
- ltLead:"აირჩიეთ ექვსი აშენებული პროექტიდან ერთ-ერთი, შეარჩიეთ წელიწადის დრო და გადაიყვანეთ მზე გათენებიდან გვიან საღამომდე. ფოტო ნამდვილია, განათება კი კომპიუტერულად არის მოდელირებული.",
- ltOpen:"ნახეთ სეზონების მიხედვით",
- svEyebrow:"რას ვაკეთებთ",svTitle:"პირველი ესკიზიდან დასრულებულ ინტერიერამდე",svAll:"სრული ჩამონათვალი",
- ctaTitle:"გაქვთ ნაკვეთი ან იდეა?",ctaLead:"მოგვწერეთ, რის აშენებას გეგმავთ. ყველა წერილს ვპასუხობთ.",ctaBtn:"მოგვწერეთ",
- wEyebrow:"პროექტები",wTitle:"თოთხმეტი პროექტი, მათ შორის ათი აშენებული საჯარო შენობა",wLead:"დაალაგეთ შენობის ტიპის მიხედვით. ყველა ფოტოზე ნამდვილი, აშენებული ობიექტია, გარდა იმ პროექტებისა, რომლებიც კონცეფციად ან ვიზუალიზაციად არის მონიშნული.",
- fAll:"ყველა",fBuilt:"მხოლოდ აშენებული",shown:"პროექტი",
- fLoc:"მდებარეობა",fYear:"წელი",fStatus:"სტატუსი",fType:"ტიპი",fArea:"ფართობი",fAlt:"სიმაღლე",masl:"მ ზღვის დონიდან",
- gal:"ფოტოები",prev:"წინა პროექტი",next:"შემდეგი პროექტი",back:"ყველა პროექტი",
- pjLight:"ნახეთ ეს შენობა წლის ნებისმიერ დროსა და დღის ნებისმიერ საათზე.",pjLightBtn:"ნახეთ სეზონების მიხედვით",
- photoOf:"ფოტო",credit:"ფოტოები და გამოსახულებები: MHD Group, სტუდიის Architizer-ის პროფილიდან და Facebook გვერდიდან.",
- lEyebrow:"სეზონები და განათება",lTitle:"ერთი შენობა, ოთხი სეზონი, ყველა საათი",
- lLead:"არქიტექტურა ერთნაირ განათებაში არასდროს ჩანს. აირჩიეთ პროექტი და წელიწადის დრო, შემდეგ გადაადგილეთ საათი და ნახეთ შენობა გათენებიდან ღამემდე.",
- lProj:"პროექტი",lSeason:"სეზონი",lTime:"დღის დრო",spring:"გაზაფხული",summer:"ზაფხული",autumn:"შემოდგომა",winter:"ზამთარი",
- pMorning:"დილა",pNoon:"შუადღე",pDusk:"შებინდება",pEvening:"საღამო",play:"მთელი დღის ჩვენება",stop:"შეჩერება",orig:"ორიგინალი ფოტო",realDusk:"ნამდვილი ფოტო შებინდებისას",
- tagSim:"მოდელირებული განათება ნამდვილ ფოტოზე",tagOrig:"ორიგინალი ფოტო",tagReal:"შებინდებისას გადაღებული ნამდვილი ფოტო",
- sunrise:"მზის ამოსვლა",sunset:"მზის ჩასვლა",inTbilisi:"მზის ამოსვლისა და ჩასვლის დრო თბილისში, სეზონის შუა პერიოდში",
- ph:{night:"ღამე",dawn:"გათენება",sunrise:"მზის ამოსვლა",morning:"დილა",noon:"შუადღე",afternoon:"ნაშუადღევი",sunset:"მზის ჩასვლა",dusk:"შებინდება"},
- t1h:"რა არის ნამდვილი",t1p:"შენობა, ადგილი და ფოტო. ექვსივე აშენებული ობიექტია და სტუდიის დაკვეთით არის გადაღებული. შესადარებლად ნებისმიერ დროს დააჭირეთ ღილაკს „ორიგინალი ფოტო“.",
- t2h:"რა არის მოდელირებული",t2p:"ცის ფერი, მზის სიმაღლე, ფანჯრებში ანთებული შუქი დაღამების შემდეგ, თოვლი და ფოთლების ფერი. ფოტოს ფერები თქვენს ბრაუზერში, რეალურ დროში იცვლება. ჩრდილები ისეთივე რჩება, როგორიც გადაღებისას იყო.",
- t3h:"შემდეგი ნაბიჯი",t3p:"ახალი პროექტებისთვის სტუდიას შეუძლია ამის ნაცვლად თითოეული სეზონისა და საათის რენდერები მოამზადოს, რომ დამკვეთმა საკუთარი შენობა მშენებლობამდე ნახოს.",
- openPj:"პროექტის გვერდი",noGl:"თქვენს ბრაუზერში სრული სიმულაცია ვერ ეშვება, ამიტომ ფერების გამარტივებულ ვერსიას ხედავთ.",
- stEyebrow:"სტუდია",stTitle:"თბილისური სტუდია, რომელიც მთელ საქართველოში აშენებს",
- stLead:"MHD Group არქიტექტურული კომპანიაა და 2012 წლიდან მუშაობს. ჩვენი შეკვეთების უმეტესობა საცხოვრებელი სახლებია, ყველაზე ცნობილი ნამუშევრები კი საჯარო შენობებია: იუსტიციის სახლები და ოფისები, სადაც მოქალაქეები ყოველდღიურ მომსახურებას ერთ სივრცეში იღებენ.",
- apTitle:"როგორ ვმუშაობთ",
- a1h:"ყველაფერს ადგილი განსაზღვრავს",a1p:"ხაშურში ორი სართულიდან ერთი ნახევრად მიწაშია ჩაშვებული, რომ შენობა მთავარი ქუჩიდან ზედმეტად მაღალი არ ჩანდეს.",
- a2h:"საჯარო ნიშნავს ღიას",a2p:"ზესტაფონსა და თერჯოლაში შენობის გავლით ქალაქი და შიდა ეზო ჩანს. საჯარო შენობა ქუჩიდანვე ადვილად აღსაქმელი უნდა იყოს.",
- a3h:"ადგილობრივი მასალა",a3p:"ბუნებრივი ქვა სტეფანწმინდასა და ახალქალაქში, ხე და ქვა თიანეთში. მასალა, რომელიც ამ კუთხისთვისაა დამახასიათებელი და ადგილობრივ ამინდს წლების განმავლობაში უძლებს.",
- a4h:"კლიმატი, როგორც ამოცანა",a4p:"ზესტაფონში სახურავის მზის პანელები ელექტროენერგიის 60%-ს იძლევა. ფოთში ორმაგი ფასადი ოფისებს ზღვის ქარისგან იცავს და ზედ მზის პანელებია დამონტაჟებული.",
- tmTitle:"გუნდი",tmNote:"პროექტებზე ვმუშაობთ Cubicon-ის კონსტრუქტორებთან (მთავარი ინჟინერი საბა პაპაშვილი) და საინჟინრო ქსელების სპეციალისტებთან ერთად. საჯარო რეესტრის ოფისი დაპროექტდა არქიტექტორ მარინე ლაზაშვილთან და გუნდის წევრებთან, ანა ალფაიძესა და ელენე ბერიძესთან ერთად.",
- rcTitle:"აღიარება",rcLead:"Architizer-მა ჩვენი ოთხი შენობა რჩეულ პროექტად დაასახელა.",
- svTitle2:"მომსახურება",svLead:"ერთი გუნდი შენობისთვისაც და ინტერიერისთვისაც. ინჟინრებთან ერთად ვმუშაობთ კონცეფციიდან მშენებლობის დასრულებამდე.",
- s1h:"არქიტექტურული პროექტირება",s1p:"კონცეფცია, ესკიზური პროექტი, სანებართვო ნახაზები და სრული სამუშაო დოკუმენტაცია.",s1l:["ნაკვეთისა და საპროექტო დავალების ანალიზი","კონცეფცია და 3D ვიზუალიზაცია","სანებართვო და სამუშაო ნახაზები"],
- s2h:"ინტერიერის დიზაინი",s2p:"ინტერიერი, ავეჯი და განათება, დაგეგმილი არქიტექტურასთან ერთად.",s2l:["სივრცის დაგეგმარება","მასალა, ავეჯი, განათება","დეტალური ნახაზები"],
- s3h:"საჯარო შენობები",s3p:"იუსტიციის სახლები, რეესტრის ოფისები და საზოგადოებრივი ცენტრები საჯარო დამკვეთებისთვის.",s3l:["ვიზიტორებისა და თანამშრომლების ნაკადები","ადაპტირებული გარემო","გამძლე, ადვილად მოსავლელი მასალა"],
- s4h:"კერძო სახლები",s4p:"სახლები და ვილები, რომლებიც ფერდობს, ხედსა და ოჯახის ცხოვრების წესს ერგება.",s4l:["სახლები ფერდობზე","ტერასები და ლანდშაფტი","ინტერიერის მოწყობა"],
- s5h:"სამუშაო სივრცეები",s5p:"საოფისე შენობები და ოფისის ინტერიერები: ბუნებრივი განათება, კომფორტული გარემო და შეხვედრების სივრცეები.",s5l:["საოფისე შენობები","ოფისის ინტერიერი","ფასადის გადაწყვეტა"],
- s6h:"კოორდინაცია და საავტორო ზედამხედველობა",s6p:"ვაკოორდინირებთ კონსტრუქციულ და საინჟინრო ნაწილებს და მშენებლობის პროცესს ადგილზე ვაკვირდებით.",s6l:["კონსტრუქციებისა და ქსელების კოორდინაცია","ენერგოეფექტურობა და მზის ენერგია","საავტორო ზედამხედველობა"],
- prTitle:"როგორ მიმდინარეობს პროექტი",
- p1:"საპროექტო დავალება და ნაკვეთი",p1p:"ვათვალიერებთ ნაკვეთს, ვსწავლობთ რელიეფს, ხედებს, კლიმატსა და გარემოს და თქვენთან ერთად ვათანხმებთ საპროექტო დავალებასა და ბიუჯეტს.",
- p2:"კონცეფცია",p2p:"მოცულობა, გეგმები და პირველი ვიზუალიზაციები. დეტალურ ნახაზებამდე ხედავთ, როგორ ჯდება შენობა ნაკვეთზე.",
- p3:"პროექტი და ნებართვები",p3p:"პროექტი ინჟინრებთან ერთად მუშავდება და შესათანხმებლად მზადდება.",
- p4:"სამუშაო ნახაზები",p4p:"სრული სამშენებლო დოკუმენტაცია, ინტერიერის ჩათვლით, თუ მასაც ჩვენ ვაპროექტებთ.",
- p5:"მშენებლობა",p5p:"საავტორო ზედამხედველობა შენობის დასრულებამდე.",
- svNote:"ეს ჩამონათვალი სამუშაო ვერსიაა და სტუდიის გამოქვეყნებულ ნამუშევრებს ეფუძნება. მომსახურების საბოლოო ჩამონათვალს სტუდია დაადასტურებს.",
- jEyebrow:"თანამშრომლობა",jTitle:"არქიტექტორებისთვის, დიზაინერებისა და პარტნიორებისთვის",
- jLead:"კარგ შენობას ბევრი ადამიანი ქმნის. სიამოვნებით გაგიცნობთ, თუ ჩვენთან მუშაობა გსურთ, იქნება ეს ერთი პროექტი თუ მრავალწლიანი თანამშრომლობა.",
- j1h:"არქიტექტორები და დიზაინერები",j1p:"მუდმივი ვაკანსიების სია არ გვაქვს. პორტფოლიო ნებისმიერ დროს გამოგვიგზავნეთ, აუცილებლად შევინახავთ.",j1l:["პორტფოლიო ერთ PDF ფაილად ან ბმულად","მოკლე წერილი იმაზე, რაზე გსურთ მუშაობა","პროგრამები, რომლებშიც მუშაობთ"],
- j2h:"სტუდენტები და სტაჟიორები",j2p:"სტაჟირება მიმდინარე პროექტებზე, კონცეფციის მაკეტიდან სამუშაო ნახაზებამდე.",j2l:["სასწავლებელი და კურსი","პორტფოლიო ან სასწავლო პროექტები","როდის შეგიძლიათ დაწყება"],
- j3h:"ინჟინრები და კონსულტანტები",j3p:"კონსტრუქტორები, საინჟინრო ქსელების, ენერგოეფექტურობის, განათების, ლანდშაფტისა და ვიზუალიზაციის პარტნიორები.",j3l:["დარგი და გუნდის ზომა","დასრულებული პროექტები","სამუშაოს შესრულების ჩვეული ვადები"],
- j4h:"მომწოდებლები და მწარმოებლები",j4p:"ფასადის სისტემები, მინა, HPL, ბუნებრივი ქვა, ხე, განათება და ავეჯი.",j4l:["პროდუქცია და ნიმუშები","ტექნიკური მონაცემები და სერტიფიკატები","ობიექტები, სადაც გამოყენებულია"],
- jBtn:"მოგვწერეთ",jNote:"მასალები გამოგვიგზავნეთ ელფოსტაზე:",
- cEyebrow:"კონტაქტი",cTitle:"ვისაუბროთ თქვენს პროექტზე",cLead:"მოგვწერეთ ნაკვეთის, საპროექტო დავალებისა და ვადების შესახებ. ფორმა დაგეხმარებათ წერილის შედგენაში, შემდეგ კი გამოგვიგზავნეთ ელფოსტით ან Facebook-ით.",
- cPhone:"ტელეფონი",cEmail:"ელფოსტა",cWeb:"ვებგვერდი",cOffice:"ოფისი",cCity:"თბილისი, საქართველო",
- fmTitle:"შეადგინეთ წერილი",fmWho:"მე ვარ",who:["დამკვეთი","არქიტექტორი ან დიზაინერი","ინჟინერი ან კონსულტანტი","მომწოდებელი","სხვა"],
- fmName:"თქვენი სახელი",fmReach:"თქვენი ელფოსტა ან ტელეფონი",fmKind:"პროექტის ტიპი",kinds:["ჯერ არ ვიცი","კერძო სახლი","ბინა ან ინტერიერი","ოფისი ან კომერციული","საჯარო შენობა","სხვა"],
- fmWhere:"ნაკვეთის მდებარეობა",fmSize:"სავარაუდო ფართობი",fmSizePh:"მაგალითად 250 მ²",fmWhen:"როდის გსურთ დაწყება",whens:["რაც შეიძლება მალე","3 თვეში","ერთ წელიწადში","ჯერ მხოლოდ ვინტერესდები"],
- fmMsg:"კიდევ რა უნდა ვიცოდეთ",fmOut:"თქვენი წერილი",copy:"წერილის კოპირება",copied:"დაკოპირდა. ჩასვით ელფოსტაში ან Messenger-ში.",copyFail:"მონიშნეთ ზემოთ მოცემული ტექსტი და დააკოპირეთ.",mail:"ელფოსტაში გახსნა",fb:"მოგვწერეთ Facebook-ზე",
- mHello:"გამარჯობა, MHD Group,",mIam:"გწერთ როგორც",mKind:"პროექტი",mWhere:"ნაკვეთი",mSize:"ფართობი",mWhen:"დაწყება",mReach:"დამიკავშირდით",
- fTag:"არქიტექტურა და ინტერიერის დიზაინი. თბილისი, საქართველო.",fSite:"გვერდები",fTalk:"კონტაქტი",fFind:"გვიპოვეთ",rights:"ყველა უფლება დაცულია."
-}};
+const S=D.strings;
 const st={lang:store.get("mhd-lang")==="ka"?"ka":"en",filter:"all",built:false,
  lab:{pid:"stepantsminda",season:"summer",time:13,orig:false,real:false,playing:0}};
 let T=S[st.lang];
@@ -190,7 +16,7 @@ const hhmm=t=>{const h=Math.floor(t+1e-6),m=Math.round((t-h)*60);return String(h
 const MARK='<svg class="mark" viewBox="0 0 742 292" fill="currentColor" stroke="currentColor" stroke-linecap="square" aria-hidden="true"><g fill="none" stroke-width="4"><path d="M4 233 H737 M4 233 L19 219 M216 14 L267 66 M337 54 V205 M350 163 H402 M405 118 V205 M405 118 H438 Q460 118 460 142 V181 Q460 205 438 205 H405"/></g><path stroke="none" d="M32 205 L211 12 L224 17 L37 205Z M150 205 L336 5 L342 5 L342 32 L156 205Z"/><text x="602" y="287" stroke="none" font-family="Archivo,sans-serif" font-size="38" textLength="137" lengthAdjust="spacingAndGlyphs">GROUP</text></svg>';
 const LVL='<svg viewBox="0 0 13 11" aria-hidden="true"><path d="M1 1 H12 L6.5 9 Z"/></svg>';
 const lvl=p=>p.alt!=null?`<span class="lvl" title="${esc(T.fAlt)}">${LVL}${fmtAlt(p.alt)} m</span>`:"";
-const M=window.MHD_MORE;
+const M=D, G=D.settings;
 const NAV=[["home","nHome"],["work","nWork"],["light","nLight"],["studio","nStudio"],["services","nSvc"],["partners","nPartners"],["news","nNews"],["join","nJoin"],["contact","nContact"]];
 const MOBILE_ONLY=["join","contact"];
 const tel=()=>D.contact.phone.replace(/[^+\d]/g,"");
@@ -259,18 +85,18 @@ function sectionSvg(){
 
 /* ---------- views ---------- */
 function vHome(){
- const feat=["stepantsminda","khashuri","house","terjola"].map(P);
- return `<section class="hero"><img src="${img("gldani0")}" alt="${esc(T.hCap)}">
-  <a class="hcap" href="#p-gldani">${T.hCap} →</a>
+ const feat=G.featured.map(P).filter(Boolean);const stat=k=>{const [n,u]=String(G.stats[k]||"").split(" ");return `<strong>${esc(n)}${u?`<em>${esc(u)}</em>`:""}</strong>`;};
+ return `<section class="hero"><img src="${img(G.hero)}" alt="${esc(T.hCap)}">
+  <a class="hcap" href="#p-${G.heroProject}">${T.hCap} →</a>
   <div class="in"><div class="wrap"><p class="eyebrow">${T.hEyebrow}</p><h1>${T.hTitle}</h1>
    <div class="row"><p class="lead">${T.hLead}</p><div class="cta"><a class="btn pri" href="#contact">${T.start}</a><a class="btn" href="#work">${T.hSee}</a></div></div></div></div></section>
  <div class="wrap"><div class="figs">
-  <div class="fig"><strong>2012</strong><span>${T.f1}</span></div><div class="fig"><strong>10</strong><span>${T.f2}</span></div>
-  <div class="fig"><strong>1,740<em>m</em></strong><span>${T.f3}</span></div><div class="fig"><strong>60<em>%</em></strong><span>${T.f4}</span></div></div></div>
+  <div class="fig">${stat(0)}<span>${T.f1}</span></div><div class="fig">${stat(1)}<span>${T.f2}</span></div>
+  <div class="fig">${stat(2)}<span>${T.f3}</span></div><div class="fig">${stat(3)}<span>${T.f4}</span></div></div></div>
  <section class="band"><div class="wrap"><div class="head"><div><p class="eyebrow">${T.selEyebrow}</p><h2>${T.selTitle}</h2></div><div class="side"><a class="tlink" href="#work">${T.all} →</a></div></div>
   <div class="cards feat">${feat.map(card).join("")}</div></div></section>
  <section class="band night"><div class="wrap tease"><div><p class="eyebrow">${T.ltEyebrow}</p><h2 style="margin-top:14px">${T.ltTitle}</h2><p class="lead" style="margin-top:20px">${T.ltLead}</p><p style="margin-top:28px"><a class="btn pri" href="#light">${T.ltOpen} <span class="ar">→</span></a></p></div>
-  <a class="four" href="#light" aria-label="${esc(T.ltOpen)}">${[["spring","08:00"],["summer","13:00"],["autumn","18:20"],["winter","19:00"]].map(([s,t])=>`<figure><img data-snap="${s}" src="${img("stepantsminda5")}" alt=""><figcaption>${T[s]} · ${t}</figcaption></figure>`).join("")}</a></div></section>
+  <a class="four" href="#light" aria-label="${esc(T.ltOpen)}">${[["spring","08:00"],["summer","13:00"],["autumn","18:20"],["winter","19:00"]].map(([s,t])=>`<figure><img data-snap="${s}" src="${img(G.seasonsTeaser)}" alt=""><figcaption>${T[s]} · ${t}</figcaption></figure>`).join("")}</a></div></section>
  <section class="band sect"><div class="wrap"><div class="head"><div><p class="eyebrow">${T.secEyebrow}</p><h2>${T.secTitle}</h2></div><p class="lead">${T.secLead}</p></div>${sectionSvg()}</div></section>
  <section class="band"><div class="wrap"><div class="head"><div><p class="eyebrow">${T.svEyebrow}</p><h2>${T.svTitle}</h2></div><div class="side"><a class="tlink" href="#services">${T.svAll} →</a></div></div>
   <div class="svc">${[1,2,3].map(i=>`<div><svg viewBox="0 0 40 40"><path d="${SVG_ICONS[i-1]}"/></svg><h3>${T["s"+i+"h"]}</h3><p>${T["s"+i+"p"]}</p></div>`).join("")}</div></div></section>
@@ -330,9 +156,9 @@ function vLight(){
  </section></div>`;
 }
 function vStudio(){
- const rec=["khashuri","zestaponi","registry","udabno"].map(P);
+ const rec=G.recognised.map(P).filter(Boolean);
  return `<section class="wrap phead"><p class="eyebrow">${T.stEyebrow}</p><h1>${T.stTitle}</h1><p class="lead">${T.stLead}</p></section>
- <section class="wrap"><div class="split"><img src="${img("tianeti0")}" alt="${esc(L(P("tianeti").name))}"><img src="${img("akhalkalaki2")}" alt="${esc(L(P("akhalkalaki").name))}"></div></section>
+ <section class="wrap"><div class="split">${G.studioImages.map(x=>`<img src="${img(x)}" alt="">`).join("")}</div></section>
  <section class="band"><div class="wrap two"><div class="sticky"><h2>${T.apTitle}</h2></div><div class="rows">${[1,2,3,4].map(i=>`<div class="rowi"><h3>${T["a"+i+"h"]}</h3><p>${T["a"+i+"p"]}</p></div>`).join("")}</div></div></section>
  <section class="band sect"><div class="wrap"><div class="head"><h2>${T.tmTitle}</h2></div><div class="team">${D.team.map(m=>`<div class="mem"><div class="ini" aria-hidden="true">${L(m.n).split(" ").map(w=>w[0]).join("")}</div><h3>${L(m.n)}</h3><span>${L(m.r)}</span></div>`).join("")}</div><p class="note" style="font-size:15px">${T.tmNote}</p></div></section>
  <section class="band"><div class="wrap two"><div class="sticky"><h2>${T.rcTitle}</h2><p class="lead" style="margin-top:18px">${T.rcLead}</p></div><div class="rows">${rec.map(p=>`<div class="rowi"><h3><a href="#p-${p.id}" style="text-decoration:none">${L(p.name)}</a></h3><p>${L(p.facts).slice(-1)[0][1]}</p></div>`).join("")}</div></div></section>${ctaBand()}`;
@@ -346,7 +172,7 @@ function vJoin(){
  return `<section class="wrap phead"><p class="eyebrow">${T.jEyebrow}</p><h1>${T.jTitle}</h1><p class="lead">${T.jLead}</p></section>
  <section class="wrap" style="padding-bottom:clamp(48px,7vw,104px)"><div class="join">${[1,2,3,4].map(i=>`<div class="jc"><h3>${T["j"+i+"h"]}</h3><p>${T["j"+i+"p"]}</p><ul>${T["j"+i+"l"].map(x=>`<li>${x}</li>`).join("")}</ul><a class="tlink" href="#contact" data-who="${i<3?1:i===3?2:3}">${T.jBtn} →</a></div>`).join("")}</div>
  <p class="note" style="font-size:16px">${T.jNote} <a href="mailto:${D.contact.email}"><b>${D.contact.email}</b></a></p></section>
- <section class="wrap" style="padding-bottom:clamp(48px,7vw,104px)"><div class="split"><img src="${img("stepantsminda1")}" alt="${esc(L(P("stepantsminda").name))}"><img src="${img("registry6")}" alt="${esc(L(P("registry").name))}"></div></section>`;
+ <section class="wrap" style="padding-bottom:clamp(48px,7vw,104px)"><div class="split">${G.joinImages.map(x=>`<img src="${img(x)}" alt="">`).join("")}</div></section>`;
 }
 const posts=()=>M.posts.slice().sort((x,y)=>y.d.localeCompare(x.d));
 const pcard=n=>`<a class="card" href="#n-${n.id}"><div class="pic"><img src="${img(n.cover)}" alt="" loading="lazy"></div>
@@ -442,7 +268,7 @@ function bindLight(){
 async function teaser(){
  const tiles=$$("[data-snap]");if(!tiles.length)return;
  try{const c=document.createElement("canvas"),lt=MHDLight.create(c);if(!lt.webgl)return;
-  await lt.load(img("stepantsminda5"),img("stepantsminda5-mask"),D.lab.stepantsminda5.skyRef);
+  const tz=D.lab[G.seasonsTeaser]?G.seasonsTeaser:"stepantsminda5";await lt.load(img(tz),img(tz+"-mask"),D.lab[tz].skyRef);
   const tm={spring:8,summer:13,autumn:18.35,winter:19};
   tiles.forEach(t=>{const u=lt.snap(t.dataset.snap,tm[t.dataset.snap]);if(u&&document.body.contains(t))t.src=u;});}catch(e){}
 }
