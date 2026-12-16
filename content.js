@@ -20,7 +20,7 @@ window.MHD_CONTENT=
   ],
   "stats": [
    "2012",
-   "10",
+   "12",
    "1,740 m",
    "60 %"
   ],
@@ -95,7 +95,7 @@ window.MHD_CONTENT=
    "f3": "altitude of our highest building, in Stepantsminda",
    "f4": "of Zestaponi hall's electricity comes from its own roof",
    "selEyebrow": "Selected work",
-   "selTitle": "Public halls, offices and homes",
+   "selTitle": "Public halls, offices, hotels and homes",
    "all": "All projects",
    "secEyebrow": "Section through Georgia, west to east",
    "secTitle": "From sea level to 1,740 m",
@@ -114,8 +114,8 @@ window.MHD_CONTENT=
    "ctaLead": "Tell us what you plan to build. We reply to every enquiry.",
    "ctaBtn": "Write to us",
    "wEyebrow": "Projects",
-   "wTitle": "Fourteen projects, ten of them built public buildings",
-   "wLead": "Filter by kind of building. Every photograph is of the real project unless it is marked as a concept or visualisation.",
+   "wTitle": "Fifty projects, from public halls to private houses",
+   "wLead": "Filter by kind of building. The list mixes built work, buildings under construction and designs. Each project page gives the status where it is known.",
    "fAll": "All",
    "fBuilt": "Built only",
    "shown": "shown",
@@ -133,7 +133,7 @@ window.MHD_CONTENT=
    "pjLight": "See this building in any season and at any hour.",
    "pjLightBtn": "See it through the year",
    "photoOf": "photo",
-   "credit": "Photographs and images: MHD Group, from the studio's Architizer profile and Facebook page.",
+   "credit": "Photographs and images: MHD Group.",
    "lEyebrow": "Seasons and light",
    "lTitle": "One building, four seasons, every hour",
    "lLead": "Architecture is never seen in one light. Choose a project, pick a season and drag the time to watch it from dawn to night.",
@@ -393,7 +393,7 @@ window.MHD_CONTENT=
    "f3": "ჩვენი ყველაზე მაღალმთიანი შენობა, სტეფანწმინდაში",
    "f4": "ელექტროენერგიისა ზესტაფონში სახურავის მზის პანელებიდან",
    "selEyebrow": "რჩეული პროექტები",
-   "selTitle": "საჯარო შენობები, ოფისები და სახლები",
+   "selTitle": "საჯარო შენობები, ოფისები, სასტუმროები და სახლები",
    "all": "ყველა პროექტი",
    "secEyebrow": "საქართველოს ჭრილი, დასავლეთიდან აღმოსავლეთისკენ",
    "secTitle": "ზღვის დონიდან 1,740 მეტრამდე",
@@ -412,8 +412,8 @@ window.MHD_CONTENT=
    "ctaLead": "მოგვწერეთ, რის აშენებას გეგმავთ. ყველა წერილს ვპასუხობთ.",
    "ctaBtn": "მოგვწერეთ",
    "wEyebrow": "პროექტები",
-   "wTitle": "თოთხმეტი პროექტი, მათ შორის ათი აშენებული საჯარო შენობა",
-   "wLead": "დაალაგეთ შენობის ტიპის მიხედვით. ყველა ფოტოზე ნამდვილი, აშენებული ობიექტია, გარდა იმ პროექტებისა, რომლებიც კონცეფციად ან ვიზუალიზაციად არის მონიშნული.",
+   "wTitle": "ორმოცდაათი პროექტი, იუსტიციის სახლებიდან კერძო სახლებამდე",
+   "wLead": "დაალაგეთ შენობის ტიპის მიხედვით. აქ ნახავთ აშენებულ, მშენებარე და საპროექტო სტადიაზე მყოფ ნამუშევრებს. სტატუსი, თუ ცნობილია, თითოეული პროექტის გვერდზეა მითითებული.",
    "fAll": "ყველა",
    "fBuilt": "მხოლოდ აშენებული",
    "shown": "პროექტი",
@@ -431,7 +431,7 @@ window.MHD_CONTENT=
    "pjLight": "ნახეთ ეს შენობა წლის ნებისმიერ დროსა და დღის ნებისმიერ საათზე.",
    "pjLightBtn": "ნახეთ სეზონების მიხედვით",
    "photoOf": "ფოტო",
-   "credit": "ფოტოები და გამოსახულებები: MHD Group, სტუდიის Architizer-ის პროფილიდან და Facebook გვერდიდან.",
+   "credit": "ფოტოები და გამოსახულებები: MHD Group.",
    "lEyebrow": "სეზონები და განათება",
    "lTitle": "ერთი შენობა, ოთხი სეზონი, ყველა საათი",
    "lLead": "არქიტექტურა ერთნაირ განათებაში არასდროს ჩანს. აირჩიეთ პროექტი და წელიწადის დრო, შემდეგ გადაადგილეთ საათი და ნახეთ შენობა გათენებიდან ღამემდე.",
@@ -648,8 +648,12 @@ window.MHD_CONTENT=
    "ka": "საცხოვრებელი"
   },
   "commercial": {
-   "en": "Workplace",
-   "ka": "საოფისე"
+   "en": "Commercial",
+   "ka": "კომერციული"
+  },
+  "hotel": {
+   "en": "Hotels",
+   "ka": "სასტუმრო"
   },
   "interior": {
    "en": "Interior",
@@ -668,6 +672,14 @@ window.MHD_CONTENT=
   "viz": {
    "en": "Visualisation",
    "ka": "ვიზუალიზაცია"
+  },
+  "construction": {
+   "en": "Under construction",
+   "ka": "მშენებარე"
+  },
+  "design": {
+   "en": "Design",
+   "ka": "პროექტი"
   }
  },
  "projects": [
@@ -678,10 +690,15 @@ window.MHD_CONTENT=
    "year": 2024,
    "alt": 560,
    "lon": 44.81,
-   "cover": "gldani2",
+   "cover": "gldani-f1",
    "lab": "gldani2",
    "dusk": "gldani0",
    "gallery": [
+    "gldani-f1",
+    "gldani-f2",
+    "gldani-f3",
+    "gldani-f4",
+    "gldani-f5",
     "gldani2",
     "gldani0",
     "gldani4",
@@ -735,7 +752,8 @@ window.MHD_CONTENT=
       "ლითონის ეკრანი, მინა, ბეტონის პანელები"
      ]
     ]
-   }
+   },
+   "area": "1,200 m²"
   },
   {
    "id": "terjola",
@@ -746,6 +764,15 @@ window.MHD_CONTENT=
    "lon": 42.98,
    "cover": "terjola0",
    "gallery": [
+    "terjola-f1",
+    "terjola-f2",
+    "terjola-f3",
+    "terjola-f4",
+    "terjola-f5",
+    "terjola-f6",
+    "terjola-f7",
+    "terjola-f8",
+    "terjola-f9",
     "terjola0",
     "terjola5",
     "terjola6",
@@ -797,7 +824,8 @@ window.MHD_CONTENT=
       "პერფორირებული პანელები, მინა"
      ]
     ]
-   }
+   },
+   "area": "1,000 m²"
   },
   {
    "id": "khashuri",
@@ -806,8 +834,13 @@ window.MHD_CONTENT=
    "year": 2024,
    "alt": 700,
    "lon": 43.6,
-   "cover": "khashuri2",
+   "cover": "khashuri-f1",
    "gallery": [
+    "khashuri-f1",
+    "khashuri-f2",
+    "khashuri-f3",
+    "khashuri-f4",
+    "khashuri-f5",
     "khashuri2",
     "khashuri4",
     "khashuri0",
@@ -876,7 +909,8 @@ window.MHD_CONTENT=
       "Architizer-ის რჩეული პროექტი, 2025 წლის 4 ივნისი"
      ]
     ]
-   }
+   },
+   "area": "1,000 m²"
   },
   {
    "id": "zestaponi",
@@ -885,11 +919,19 @@ window.MHD_CONTENT=
    "year": 2023,
    "alt": 160,
    "lon": 43.05,
-   "area": "1,200 m²",
-   "cover": "zestafoni5",
+   "area": "1,088 m²",
+   "cover": "zestaponi-f1",
    "lab": "zestafoni5",
    "dusk": "zestafoni0",
    "gallery": [
+    "zestaponi-f1",
+    "zestaponi-f2",
+    "zestaponi-f3",
+    "zestaponi-f4",
+    "zestaponi-f5",
+    "zestaponi-f6",
+    "zestaponi-f7",
+    "zestaponi-f8",
     "zestafoni5",
     "zestafoni0",
     "zestafoni1",
@@ -967,8 +1009,14 @@ window.MHD_CONTENT=
    "year": 2020,
    "alt": 500,
    "lon": 44.74,
-   "cover": "registry4",
+   "cover": "registry-f1",
    "gallery": [
+    "registry-f1",
+    "registry-f2",
+    "registry-f3",
+    "registry-f4",
+    "registry-f5",
+    "registry-f6",
     "registry4",
     "registry0",
     "registry2",
@@ -1009,7 +1057,7 @@ window.MHD_CONTENT=
      ],
      [
       "Architects",
-      "Mikheil Giorgobiani, Marine Lazashvili"
+      "Mikheil Giorgobiani, Marine Lazashvili, Teona Lazashvili"
      ],
      [
       "Team",
@@ -1018,6 +1066,10 @@ window.MHD_CONTENT=
      [
       "Recognition",
       "Featured project on Architizer, 22 February 2024"
+     ],
+     [
+      "Client",
+      "Ministry of Justice of Georgia"
      ]
     ],
     "ka": [
@@ -1031,7 +1083,7 @@ window.MHD_CONTENT=
      ],
      [
       "არქიტექტორები",
-      "მიხეილ გიორგობიანი, მარინე ლაზაშვილი"
+      "მიხეილ გიორგობიანი, მარინე ლაზაშვილი, თეონა ლაზაშვილი"
      ],
      [
       "გუნდი",
@@ -1040,9 +1092,14 @@ window.MHD_CONTENT=
      [
       "აღიარება",
       "Architizer-ის რჩეული პროექტი, 2024 წლის 22 თებერვალი"
+     ],
+     [
+      "დამკვეთი",
+      "საქართველოს იუსტიციის სამინისტრო"
      ]
     ]
-   }
+   },
+   "area": "16,000 m²"
   },
   {
    "id": "udabno",
@@ -1192,6 +1249,7 @@ window.MHD_CONTENT=
    "lon": 43.49,
    "cover": "akhalkalaki8",
    "gallery": [
+    "akhalkalaki-f1",
     "akhalkalaki8",
     "akhalkalaki1",
     "akhalkalaki4",
@@ -1241,7 +1299,8 @@ window.MHD_CONTENT=
       "ნაწყობი ბუნებრივი ქვა, თეთრი პანელები, მინა"
      ]
     ]
-   }
+   },
+   "area": "800 m²"
   },
   {
    "id": "stepantsminda",
@@ -1251,9 +1310,12 @@ window.MHD_CONTENT=
    "alt": 1740,
    "lon": 44.64,
    "area": "623 m²",
-   "cover": "stepantsminda5",
+   "cover": "stepantsminda-f1",
    "lab": "stepantsminda5",
    "gallery": [
+    "stepantsminda-f1",
+    "stepantsminda-f2",
+    "stepantsminda-f3",
     "stepantsminda5",
     "stepantsminda4",
     "stepantsminda0",
@@ -1313,9 +1375,12 @@ window.MHD_CONTENT=
    "alt": 1100,
    "lon": 44.96,
    "area": "450 m²",
-   "cover": "tianeti5",
+   "cover": "tianeti-f1",
    "lab": "tianeti5",
    "gallery": [
+    "tianeti-f1",
+    "tianeti-f2",
+    "tianeti-f3",
     "tianeti5",
     "tianeti0",
     "tianeti2",
@@ -1371,20 +1436,22 @@ window.MHD_CONTENT=
    "id": "poti",
    "type": "commercial",
    "status": "concept",
-   "year": null,
+   "year": 2025,
    "alt": 2,
    "lon": 41.67,
-   "cover": "poti1",
+   "cover": "poti-f1",
    "gallery": [
-    "poti1",
-    "poti0",
-    "poti3",
-    "poti6",
-    "poti7"
+    "poti-f1",
+    "poti-f2",
+    "poti-f3",
+    "poti-f4",
+    "poti-f5",
+    "poti-f6",
+    "poti-f7"
    ],
    "name": {
-    "en": "Office Building, Poti",
-    "ka": "საოფისე შენობა, ფოთი"
+    "en": "Office Building and Service Centre, Poti",
+    "ka": "საოფისე შენობა და მომსახურების ცენტრი, ფოთი"
    },
    "place": {
     "en": "Poti, Black Sea coast",
@@ -1415,6 +1482,10 @@ window.MHD_CONTENT=
      [
       "Facade",
       "Double skin with photovoltaic panels, glazed courtyard, planted slopes"
+     ],
+     [
+      "Architect",
+      "Mikheil Giorgobiani"
      ]
     ],
     "ka": [
@@ -1425,9 +1496,14 @@ window.MHD_CONTENT=
      [
       "ფასადი",
       "ორმაგი ფასადი მზის პანელებით, მინის ეზო, გამწვანებული ფერდობები"
+     ],
+     [
+      "არქიტექტორი",
+      "მიხეილ გიორგობიანი"
      ]
     ]
-   }
+   },
+   "area": "9,000 m²"
   },
   {
    "id": "house",
@@ -1613,6 +1689,1744 @@ window.MHD_CONTENT=
      ]
     ]
    }
+  },
+  {
+   "id": "sagarejo",
+   "type": "public",
+   "status": null,
+   "year": 2025,
+   "alt": null,
+   "lon": null,
+   "cover": "sagarejo-f1",
+   "gallery": [
+    "sagarejo-f1",
+    "sagarejo-f2",
+    "sagarejo-f3"
+   ],
+   "name": {
+    "en": "Public Service Hall, Sagarejo",
+    "ka": "იუსტიციის სახლი, საგარეჯო"
+   },
+   "place": {
+    "en": "Sagarejo, Kakheti",
+    "ka": "საგარეჯო, კახეთი"
+   },
+   "lead": {
+    "en": "A sloping volume wrapped in a white perforated screen, set among pines.",
+    "ka": "დახრილი მოცულობა თეთრი პერფორირებული გარსით, ფიჭვებს შორის."
+   },
+   "text": {
+    "en": [],
+    "ka": []
+   },
+   "facts": {
+    "en": [
+     [
+      "Architects",
+      "Mikheil Giorgobiani, Firuz Mekheshidze, Nato Mikeladze"
+     ]
+    ],
+    "ka": [
+     [
+      "არქიტექტორები",
+      "მიხეილ გიორგობიანი, ფირუზ მეხეშიძე, ნატო მიქელაძე"
+     ]
+    ]
+   },
+   "area": "900 m²"
+  },
+  {
+   "id": "psh-tbilisi",
+   "type": "public",
+   "status": null,
+   "year": 2025,
+   "alt": null,
+   "lon": null,
+   "cover": "psh-tbilisi-f1",
+   "gallery": [
+    "psh-tbilisi-f1",
+    "psh-tbilisi-f2",
+    "psh-tbilisi-f3",
+    "psh-tbilisi-f4"
+   ],
+   "name": {
+    "en": "Public Service Hall, Tbilisi",
+    "ka": "იუსტიციის სახლი, თბილისი"
+   },
+   "place": {
+    "en": "Tbilisi",
+    "ka": "თბილისი"
+   },
+   "lead": {
+    "en": "The interior of a Public Service Hall: timber screens, pendant lights and a long row of service desks.",
+    "ka": "იუსტიციის სახლის ინტერიერი: ხის ჭვირული ტიხრები, ჩამოკიდებული სანათები და მომსახურების დახლების გრძელი რიგი."
+   },
+   "text": {
+    "en": [],
+    "ka": []
+   },
+   "facts": {
+    "en": [
+     [
+      "Architect",
+      "Mikheil Giorgobiani"
+     ]
+    ],
+    "ka": [
+     [
+      "არქიტექტორი",
+      "მიხეილ გიორგობიანი"
+     ]
+    ]
+   },
+   "area": "900 m²"
+  },
+  {
+   "id": "rustavi",
+   "type": "public",
+   "status": null,
+   "year": 2025,
+   "alt": null,
+   "lon": null,
+   "cover": "rustavi-f1",
+   "gallery": [
+    "rustavi-f1",
+    "rustavi-f2",
+    "rustavi-f3"
+   ],
+   "name": {
+    "en": "Public Service Hall, Rustavi",
+    "ka": "იუსტიციის სახლი, რუსთავი"
+   },
+   "place": {
+    "en": "Rustavi, Kvemo Kartli",
+    "ka": "რუსთავი, ქვემო ქართლი"
+   },
+   "lead": {
+    "en": "A service hall interior with timber-lined walls and yellow guide lines across the floor.",
+    "ka": "მომსახურების დარბაზის ინტერიერი ხით მოპირკეთებული კედლებითა და იატაკზე ყვითელი მიმართულების ხაზებით."
+   },
+   "text": {
+    "en": [],
+    "ka": []
+   },
+   "facts": {
+    "en": [
+     [
+      "Architect",
+      "Mikheil Giorgobiani"
+     ]
+    ],
+    "ka": [
+     [
+      "არქიტექტორი",
+      "მიხეილ გიორგობიანი"
+     ]
+    ]
+   },
+   "area": "800 m²"
+  },
+  {
+   "id": "mtskheta",
+   "type": "public",
+   "status": "construction",
+   "year": 2023,
+   "alt": null,
+   "lon": null,
+   "cover": "mtskheta-f1",
+   "gallery": [
+    "mtskheta-f1",
+    "mtskheta-f2",
+    "mtskheta-f3",
+    "mtskheta-f4"
+   ],
+   "name": {
+    "en": "Public Service Hall, Mtskheta",
+    "ka": "იუსტიციის სახლი, მცხეთა"
+   },
+   "place": {
+    "en": "Mtskheta",
+    "ka": "მცხეთა"
+   },
+   "lead": {
+    "en": "A long, low hall in Mtskheta with a folded, patterned facade.",
+    "ka": "გრძელი, დაბალი შენობა მცხეთაში, ტეხილი, ორნამენტული ფასადით."
+   },
+   "text": {
+    "en": [],
+    "ka": []
+   },
+   "facts": {
+    "en": [
+     [
+      "Client",
+      "Public Service Hall"
+     ],
+     [
+      "Architects",
+      "Mikheil Giorgobiani, Firuz Mekheshidze, Nato Mikeladze"
+     ]
+    ],
+    "ka": [
+     [
+      "დამკვეთი",
+      "იუსტიციის სახლი"
+     ],
+     [
+      "არქიტექტორები",
+      "მიხეილ გიორგობიანი, ფირუზ მეხეშიძე, ნატო მიქელაძე"
+     ]
+    ]
+   },
+   "area": "1,300 m²"
+  },
+  {
+   "id": "kareli",
+   "type": "public",
+   "status": null,
+   "year": 2020,
+   "alt": null,
+   "lon": null,
+   "cover": "kareli-f1",
+   "gallery": [
+    "kareli-f1",
+    "kareli-f2",
+    "kareli-f3",
+    "kareli-f4"
+   ],
+   "name": {
+    "en": "Public Service Hall, Kareli",
+    "ka": "იუსტიციის სახლი, ქარელი"
+   },
+   "place": {
+    "en": "Kareli, Shida Kartli",
+    "ka": "ქარელი, შიდა ქართლი"
+   },
+   "lead": {
+    "en": "A two-storey hall behind vertical timber fins, with a white canopy marking the entrance.",
+    "ka": "ორსართულიანი შენობა ხის ვერტიკალური ლამელებით და თეთრი გადახურვით შესასვლელთან."
+   },
+   "text": {
+    "en": [],
+    "ka": []
+   },
+   "facts": {
+    "en": [
+     [
+      "Architect",
+      "Mikheil Giorgobiani"
+     ]
+    ],
+    "ka": [
+     [
+      "არქიტექტორი",
+      "მიხეილ გიორგობიანი"
+     ]
+    ]
+   },
+   "area": "1,000 m²"
+  },
+  {
+   "id": "tskaltubo",
+   "type": "public",
+   "status": "built",
+   "year": 2020,
+   "alt": null,
+   "lon": null,
+   "cover": "tskaltubo-f1",
+   "gallery": [
+    "tskaltubo-f1",
+    "tskaltubo-f2",
+    "tskaltubo-f3"
+   ],
+   "name": {
+    "en": "Public Service Hall, Tskaltubo",
+    "ka": "იუსტიციის სახლი, წყალტუბო"
+   },
+   "place": {
+    "en": "Tskaltubo, Imereti",
+    "ka": "წყალტუბო, იმერეთი"
+   },
+   "lead": {
+    "en": "A curved hall in Tskaltubo with green accents running through its interior.",
+    "ka": "მომრგვალებული ფორმის იუსტიციის სახლი წყალტუბოში, მწვანე აქცენტებიანი ინტერიერით."
+   },
+   "text": {
+    "en": [],
+    "ka": []
+   },
+   "facts": {
+    "en": [
+     [
+      "Client",
+      "Public Service Hall"
+     ],
+     [
+      "Architect",
+      "Mikheil Giorgobiani"
+     ]
+    ],
+    "ka": [
+     [
+      "დამკვეთი",
+      "იუსტიციის სახლი"
+     ],
+     [
+      "არქიტექტორი",
+      "მიხეილ გიორგობიანი"
+     ]
+    ]
+   },
+   "area": "875 m²"
+  },
+  {
+   "id": "akhmeta",
+   "type": "public",
+   "status": "construction",
+   "year": 2020,
+   "alt": null,
+   "lon": null,
+   "cover": "akhmeta-f1",
+   "gallery": [
+    "akhmeta-f1",
+    "akhmeta-f2",
+    "akhmeta-f3",
+    "akhmeta-f4",
+    "akhmeta-f5"
+   ],
+   "name": {
+    "en": "Public Service Hall, Akhmeta",
+    "ka": "იუსტიციის სახლი, ახმეტა"
+   },
+   "place": {
+    "en": "Akhmeta, Kakheti",
+    "ka": "ახმეტა, კახეთი"
+   },
+   "lead": {
+    "en": "A sharply faceted Public Service Hall for Akhmeta.",
+    "ka": "მკვეთრად წახნაგოვანი ფორმის იუსტიციის სახლი ახმეტისთვის."
+   },
+   "text": {
+    "en": [],
+    "ka": []
+   },
+   "facts": {
+    "en": [
+     [
+      "Client",
+      "Public Service Hall"
+     ],
+     [
+      "Architects",
+      "Mikheil Giorgobiani, Ekaterine Mindiashvili, Tamar Iamanidze, Elene Beridze"
+     ]
+    ],
+    "ka": [
+     [
+      "დამკვეთი",
+      "იუსტიციის სახლი"
+     ],
+     [
+      "არქიტექტორები",
+      "მიხეილ გიორგობიანი, ეკატერინე მინდიაშვილი, თამარ იამანიძე, ელენე ბერიძე"
+     ]
+    ]
+   },
+   "area": "1,000 m²"
+  },
+  {
+   "id": "oni",
+   "type": "public",
+   "status": "built",
+   "year": 2017,
+   "alt": null,
+   "lon": null,
+   "cover": "oni-f1",
+   "gallery": [
+    "oni-f1",
+    "oni-f2"
+   ],
+   "name": {
+    "en": "Public Service Hall, Oni",
+    "ka": "იუსტიციის სახლი, ონი"
+   },
+   "place": {
+    "en": "Oni, Racha",
+    "ka": "ონი, რაჭა"
+   },
+   "lead": {
+    "en": "A Public Service Hall among tall pines in Oni, in the mountains of Racha.",
+    "ka": "იუსტიციის სახლი ონში, რაჭის მთებში, მაღალ ფიჭვებს შორის."
+   },
+   "text": {
+    "en": [],
+    "ka": []
+   },
+   "facts": {
+    "en": [
+     [
+      "Client",
+      "Public Service Hall"
+     ],
+     [
+      "Architects",
+      "Mikheil Giorgobiani, Marine Lazashvili"
+     ]
+    ],
+    "ka": [
+     [
+      "დამკვეთი",
+      "იუსტიციის სახლი"
+     ],
+     [
+      "არქიტექტორები",
+      "მიხეილ გიორგობიანი, მარინე ლაზაშვილი"
+     ]
+    ]
+   },
+   "area": "600 m²"
+  },
+  {
+   "id": "vivere",
+   "type": "commercial",
+   "status": null,
+   "year": 2026,
+   "alt": null,
+   "lon": null,
+   "cover": "vivere-f1",
+   "gallery": [
+    "vivere-f1",
+    "vivere-f2",
+    "vivere-f3",
+    "vivere-f4"
+   ],
+   "name": {
+    "en": "Showroom, Tbilisi",
+    "ka": "შოურუმი, თბილისი"
+   },
+   "place": {
+    "en": "Tbilisi",
+    "ka": "თბილისი"
+   },
+   "lead": {
+    "en": "A showroom with a faceted, diamond-pattern facade above a glazed ground floor.",
+    "ka": "შოურუმი რომბისებური, წახნაგოვანი ფასადით და შემინული პირველი სართულით."
+   },
+   "text": {
+    "en": [],
+    "ka": []
+   },
+   "facts": {
+    "en": [
+     [
+      "Architect",
+      "Mikheil Giorgobiani"
+     ]
+    ],
+    "ka": [
+     [
+      "არქიტექტორი",
+      "მიხეილ გიორგობიანი"
+     ]
+    ]
+   },
+   "area": "3,000 m²"
+  },
+  {
+   "id": "mixed-2026",
+   "type": "commercial",
+   "status": null,
+   "year": 2026,
+   "alt": null,
+   "lon": null,
+   "cover": "mixed-2026-f1",
+   "gallery": [
+    "mixed-2026-f1",
+    "mixed-2026-f2"
+   ],
+   "name": {
+    "en": "Multifunctional Building, Tbilisi (2026)",
+    "ka": "მრავალფუნქციური შენობა, თბილისი (2026)"
+   },
+   "place": {
+    "en": "Tbilisi",
+    "ka": "თბილისი"
+   },
+   "lead": {
+    "en": "A compact multifunctional building of stacked volumes with deep window openings.",
+    "ka": "კომპაქტური მრავალფუნქციური შენობა ერთმანეთზე დაწყობილი მოცულობებითა და ღრმა ღიობებით."
+   },
+   "text": {
+    "en": [],
+    "ka": []
+   },
+   "facts": {
+    "en": [
+     [
+      "Architect",
+      "Mikheil Giorgobiani"
+     ]
+    ],
+    "ka": [
+     [
+      "არქიტექტორი",
+      "მიხეილ გიორგობიანი"
+     ]
+    ]
+   },
+   "area": "6,000 m²"
+  },
+  {
+   "id": "mixed-2025",
+   "type": "commercial",
+   "status": null,
+   "year": 2025,
+   "alt": null,
+   "lon": null,
+   "cover": "mixed-2025-f1",
+   "gallery": [
+    "mixed-2025-f1",
+    "mixed-2025-f2",
+    "mixed-2025-f3"
+   ],
+   "name": {
+    "en": "Multifunctional Building, Tbilisi (2025)",
+    "ka": "მრავალფუნქციური შენობა, თბილისი (2025)"
+   },
+   "place": {
+    "en": "Tbilisi",
+    "ka": "თბილისი"
+   },
+   "lead": {
+    "en": "A tower and a lower wing in warm, brick-coloured tones.",
+    "ka": "მაღლივი კორპუსი და დაბალი ფრთა თბილ, აგურისფერ ტონებში."
+   },
+   "text": {
+    "en": [],
+    "ka": []
+   },
+   "facts": {
+    "en": [
+     [
+      "Architect",
+      "Mikheil Giorgobiani"
+     ]
+    ],
+    "ka": [
+     [
+      "არქიტექტორი",
+      "მიხეილ გიორგობიანი"
+     ]
+    ]
+   },
+   "area": "9,000 m²"
+  },
+  {
+   "id": "clinic-facade",
+   "type": "commercial",
+   "status": null,
+   "year": 2025,
+   "alt": null,
+   "lon": null,
+   "cover": "clinic-facade-f1",
+   "gallery": [
+    "clinic-facade-f1",
+    "clinic-facade-f2",
+    "clinic-facade-f3"
+   ],
+   "name": {
+    "en": "Clinic Facade Reconstruction, Tbilisi",
+    "ka": "კლინიკის ფასადის რეკონსტრუქცია, თბილისი"
+   },
+   "place": {
+    "en": "Tbilisi",
+    "ka": "თბილისი"
+   },
+   "lead": {
+    "en": "A new facade for an existing clinic: a regular grid of dark panels and windows.",
+    "ka": "არსებული კლინიკის ახალი ფასადი: მუქი პანელებისა და ფანჯრების რიტმული ბადე."
+   },
+   "text": {
+    "en": [],
+    "ka": []
+   },
+   "facts": {
+    "en": [
+     [
+      "Architect",
+      "Mikheil Giorgobiani"
+     ]
+    ],
+    "ka": [
+     [
+      "არქიტექტორი",
+      "მიხეილ გიორგობიანი"
+     ]
+    ]
+   },
+   "area": "10,000 m²"
+  },
+  {
+   "id": "geohospitals",
+   "type": "commercial",
+   "status": "design",
+   "year": 2023,
+   "alt": null,
+   "lon": null,
+   "cover": "geohospitals-f1",
+   "gallery": [
+    "geohospitals-f1",
+    "geohospitals-f2",
+    "geohospitals-f3"
+   ],
+   "name": {
+    "en": "GeoHospitals Clinic, Kutaisi",
+    "ka": "ჯეოჰოსპიტალსის კლინიკა, ქუთაისი"
+   },
+   "place": {
+    "en": "Kutaisi, Imereti",
+    "ka": "ქუთაისი, იმერეთი"
+   },
+   "lead": {
+    "en": "A clinic of two wings behind vertical timber-toned screens, joined by a glazed bridge block.",
+    "ka": "კლინიკა ორი ფრთით, ხისფერი ვერტიკალური ლამელებით, რომლებსაც შემინული გადასასვლელი აერთიანებს."
+   },
+   "text": {
+    "en": [],
+    "ka": []
+   },
+   "facts": {
+    "en": [
+     [
+      "Scope",
+      "Architectural project"
+     ],
+     [
+      "Architect",
+      "Mikheil Giorgobiani"
+     ]
+    ],
+    "ka": [
+     [
+      "სამუშაო",
+      "არქიტექტურული პროექტი"
+     ],
+     [
+      "არქიტექტორი",
+      "მიხეილ გიორგობიანი"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "mixed-2022",
+   "type": "commercial",
+   "status": null,
+   "year": 2022,
+   "alt": null,
+   "lon": null,
+   "cover": "mixed-2022-f1",
+   "gallery": [
+    "mixed-2022-f1",
+    "mixed-2022-f2",
+    "mixed-2022-f3"
+   ],
+   "name": {
+    "en": "Multifunctional Building, Tbilisi (2022)",
+    "ka": "მრავალფუნქციური შენობა, თბილისი (2022)"
+   },
+   "place": {
+    "en": "Tbilisi",
+    "ka": "თბილისი"
+   },
+   "lead": {
+    "en": "Two blocks, one with a planted brick-coloured facade, around a shared green space.",
+    "ka": "ორი კორპუსი, ერთი მათგანი გამწვანებული აგურისფერი ფასადით, საერთო მწვანე სივრცის გარშემო."
+   },
+   "text": {
+    "en": [],
+    "ka": []
+   },
+   "facts": {
+    "en": [
+     [
+      "Architect",
+      "Mikheil Giorgobiani"
+     ]
+    ],
+    "ka": [
+     [
+      "არქიტექტორი",
+      "მიხეილ გიორგობიანი"
+     ]
+    ]
+   },
+   "area": "16,000 m²"
+  },
+  {
+   "id": "office-2021",
+   "type": "commercial",
+   "status": null,
+   "year": 2021,
+   "alt": null,
+   "lon": null,
+   "cover": "office-2021-f1",
+   "gallery": [
+    "office-2021-f1",
+    "office-2021-f2",
+    "office-2021-f3",
+    "office-2021-f4",
+    "office-2021-f5",
+    "office-2021-f6"
+   ],
+   "name": {
+    "en": "Office Building, Tbilisi (2021)",
+    "ka": "საოფისე შენობა, თბილისი (2021)"
+   },
+   "place": {
+    "en": "Tbilisi",
+    "ka": "თბილისი"
+   },
+   "lead": {
+    "en": "An office building with a curving perforated band and a cantilevered glass volume above a landscaped forecourt.",
+    "ka": "საოფისე შენობა ტალღოვანი პერფორირებული ფასადით და მის თავზე გადმოკიდებული მინის მოცულობით."
+   },
+   "text": {
+    "en": [],
+    "ka": []
+   },
+   "facts": {
+    "en": [
+     [
+      "Architect",
+      "Mikheil Giorgobiani"
+     ]
+    ],
+    "ka": [
+     [
+      "არქიტექტორი",
+      "მიხეილ გიორგობიანი"
+     ]
+    ]
+   },
+   "area": "6,000 m²"
+  },
+  {
+   "id": "office-2018",
+   "type": "commercial",
+   "status": "construction",
+   "year": 2018,
+   "alt": null,
+   "lon": null,
+   "cover": "office-2018-f1",
+   "gallery": [
+    "office-2018-f1",
+    "office-2018-f2",
+    "office-2018-f3",
+    "office-2018-f4",
+    "office-2018-f5",
+    "office-2018-f6",
+    "office-2018-f7",
+    "office-2018-f8",
+    "office-2018-f9"
+   ],
+   "name": {
+    "en": "Office Building, Tbilisi (2018)",
+    "ka": "საოფისე შენობა, თბილისი (2018)"
+   },
+   "place": {
+    "en": "Tbilisi",
+    "ka": "თბილისი"
+   },
+   "lead": {
+    "en": "An office building with a regular vertical facade rhythm. The studio also designed its interiors.",
+    "ka": "საოფისე შენობა ფასადის ვერტიკალური რიტმით. ინტერიერებიც სტუდიამ დააპროექტა."
+   },
+   "text": {
+    "en": [],
+    "ka": []
+   },
+   "facts": {
+    "en": [],
+    "ka": []
+   },
+   "area": "6,000 m²"
+  },
+  {
+   "id": "nissan",
+   "type": "commercial",
+   "status": "built",
+   "year": 2014,
+   "alt": null,
+   "lon": null,
+   "cover": "nissan-f1",
+   "gallery": [
+    "nissan-f1",
+    "nissan-f2",
+    "nissan-f3"
+   ],
+   "name": {
+    "en": "Nissan Centre, Tbilisi",
+    "ka": "Nissan-ის ცენტრი, თბილისი"
+   },
+   "place": {
+    "en": "D. Agmashenebeli Alley, Tbilisi",
+    "ka": "დ. აღმაშენებლის ხეივანი, თბილისი"
+   },
+   "lead": {
+    "en": "A car showroom on D. Agmashenebeli Alley with a grey panel facade and a glazed front.",
+    "ka": "ავტოსალონი დ. აღმაშენებლის ხეივანზე, ნაცრისფერი პანელების ფასადითა და შემინული შესასვლელით."
+   },
+   "text": {
+    "en": [],
+    "ka": []
+   },
+   "facts": {
+    "en": [
+     [
+      "Architect",
+      "Mikheil Giorgobiani"
+     ]
+    ],
+    "ka": [
+     [
+      "არქიტექტორი",
+      "მიხეილ გიორგობიანი"
+     ]
+    ]
+   },
+   "area": "600 m²"
+  },
+  {
+   "id": "kakheti-hotel",
+   "type": "hotel",
+   "status": null,
+   "year": 2021,
+   "alt": null,
+   "lon": null,
+   "cover": "kakheti-hotel-f1",
+   "gallery": [
+    "kakheti-hotel-f1",
+    "kakheti-hotel-f2",
+    "kakheti-hotel-f3",
+    "kakheti-hotel-f4",
+    "kakheti-hotel-f5",
+    "kakheti-hotel-f6",
+    "kakheti-hotel-f7"
+   ],
+   "name": {
+    "en": "Hotel in Kakheti",
+    "ka": "სასტუმრო კახეთში"
+   },
+   "place": {
+    "en": "Kakheti",
+    "ka": "კახეთი"
+   },
+   "lead": {
+    "en": "A hotel stepping down a Kakheti hillside, with timber-clad terraces and separate guest cabins.",
+    "ka": "სასტუმრო კახეთის ფერდობზე: ხით მოპირკეთებული ტერასები და ცალკე მდგომი კოტეჯები."
+   },
+   "text": {
+    "en": [],
+    "ka": []
+   },
+   "facts": {
+    "en": [
+     [
+      "Architects",
+      "Mikheil Giorgobiani, Temo Kvirkvelia, Ekaterine Mindiashvili, Tamar Iamanidze"
+     ]
+    ],
+    "ka": [
+     [
+      "არქიტექტორები",
+      "მიხეილ გიორგობიანი, თემო კვირკველია, ეკატერინე მინდიაშვილი, თამარ იამანიძე"
+     ]
+    ]
+   },
+   "area": "4,000 m²"
+  },
+  {
+   "id": "saguramo-hotel",
+   "type": "hotel",
+   "status": "construction",
+   "year": 2022,
+   "alt": null,
+   "lon": null,
+   "cover": "saguramo-hotel-f1",
+   "gallery": [
+    "saguramo-hotel-f1",
+    "saguramo-hotel-f2",
+    "saguramo-hotel-f3",
+    "saguramo-hotel-f4",
+    "saguramo-hotel-f5",
+    "saguramo-hotel-f6",
+    "saguramo-hotel-f7",
+    "saguramo-hotel-f8"
+   ],
+   "name": {
+    "en": "Hotel in Saguramo",
+    "ka": "სასტუმრო საგურამოში"
+   },
+   "place": {
+    "en": "Saguramo, Mtskheta-Mtianeti",
+    "ka": "საგურამო, მცხეთა-მთიანეთი"
+   },
+   "lead": {
+    "en": "A white three-storey hotel in Saguramo with long terraces, timber screens and an external stair.",
+    "ka": "თეთრი სამსართულიანი სასტუმრო საგურამოში, გრძელი ტერასებით, ხის ლამელებითა და გარე კიბით."
+   },
+   "text": {
+    "en": [],
+    "ka": []
+   },
+   "facts": {
+    "en": [
+     [
+      "Architects",
+      "Mikheil Giorgobiani, Ekaterine Mindiashvili"
+     ]
+    ],
+    "ka": [
+     [
+      "არქიტექტორები",
+      "მიხეილ გიორგობიანი, ეკატერინე მინდიაშვილი"
+     ]
+    ]
+   },
+   "area": "2,500 m²"
+  },
+  {
+   "id": "evdoshvili-hotel",
+   "type": "hotel",
+   "status": "built",
+   "year": 2019,
+   "alt": null,
+   "lon": null,
+   "cover": "evdoshvili-hotel-f1",
+   "gallery": [
+    "evdoshvili-hotel-f1",
+    "evdoshvili-hotel-f2",
+    "evdoshvili-hotel-f3"
+   ],
+   "name": {
+    "en": "Hotel, Evdoshvili Street, Tbilisi",
+    "ka": "სასტუმრო ევდოშვილის ქუჩაზე, თბილისი"
+   },
+   "place": {
+    "en": "Evdoshvili Street, Tbilisi",
+    "ka": "ევდოშვილის ქუჩა, თბილისი"
+   },
+   "lead": {
+    "en": "A small city hotel on Evdoshvili Street with a planted facade.",
+    "ka": "მცირე საქალაქო სასტუმრო ევდოშვილის ქუჩაზე, გამწვანებული ფასადით."
+   },
+   "text": {
+    "en": [],
+    "ka": []
+   },
+   "facts": {
+    "en": [
+     [
+      "Architects",
+      "Mikheil Giorgobiani, Tamar Iamanidze, Tsotne Jakeli"
+     ]
+    ],
+    "ka": [
+     [
+      "არქიტექტორები",
+      "მიხეილ გიორგობიანი, თამარ იამანიძე, ცოტნე ჯაყელი"
+     ]
+    ]
+   },
+   "area": "2,000 m²"
+  },
+  {
+   "id": "batumi-hotel",
+   "type": "hotel",
+   "status": "built",
+   "year": 2014,
+   "alt": null,
+   "lon": null,
+   "cover": "batumi-hotel-f1",
+   "gallery": [
+    "batumi-hotel-f1",
+    "batumi-hotel-f2",
+    "batumi-hotel-f3"
+   ],
+   "name": {
+    "en": "Hotel in Batumi",
+    "ka": "სასტუმრო ბათუმში"
+   },
+   "place": {
+    "en": "Batumi, Adjara",
+    "ka": "ბათუმი, აჭარა"
+   },
+   "lead": {
+    "en": "A hotel in Batumi with curved white balconies and timber-clad walls.",
+    "ka": "სასტუმრო ბათუმში, მომრგვალებული თეთრი აივნებითა და ხით მოპირკეთებული კედლებით."
+   },
+   "text": {
+    "en": [],
+    "ka": []
+   },
+   "facts": {
+    "en": [
+     [
+      "Architects",
+      "Mikheil Giorgobiani, Marine Lazashvili, Gvantsa Rekhviashvili"
+     ]
+    ],
+    "ka": [
+     [
+      "არქიტექტორები",
+      "მიხეილ გიორგობიანი, მარინე ლაზაშვილი, გვანცა რეხვიაშვილი"
+     ]
+    ]
+   },
+   "area": "5,000 m²"
+  },
+  {
+   "id": "apartments-2026",
+   "type": "residential",
+   "status": null,
+   "year": 2026,
+   "alt": null,
+   "lon": null,
+   "cover": "apartments-2026-f1",
+   "gallery": [
+    "apartments-2026-f1",
+    "apartments-2026-f2",
+    "apartments-2026-f3"
+   ],
+   "name": {
+    "en": "Apartment Building, Tbilisi",
+    "ka": "მრავალბინიანი საცხოვრებელი სახლი, თბილისი"
+   },
+   "place": {
+    "en": "Tbilisi",
+    "ka": "თბილისი"
+   },
+   "lead": {
+    "en": "A terraced apartment building of white frames, timber panels and planted balconies.",
+    "ka": "ტერასული საცხოვრებელი სახლი თეთრი ჩარჩოებით, ხის პანელებითა და გამწვანებული აივნებით."
+   },
+   "text": {
+    "en": [],
+    "ka": []
+   },
+   "facts": {
+    "en": [
+     [
+      "Architect",
+      "Mikheil Giorgobiani"
+     ]
+    ],
+    "ka": [
+     [
+      "არქიტექტორი",
+      "მიხეილ გიორგობიანი"
+     ]
+    ]
+   },
+   "area": "4,000 m²"
+  },
+  {
+   "id": "masterplan-2026",
+   "type": "residential",
+   "status": "design",
+   "year": 2026,
+   "alt": null,
+   "lon": null,
+   "cover": "masterplan-2026-f1",
+   "gallery": [
+    "masterplan-2026-f1"
+   ],
+   "name": {
+    "en": "Residential Development Plan, Tbilisi",
+    "ka": "საცხოვრებელი სახლების განაშენიანების გეგმა, თბილისი"
+   },
+   "place": {
+    "en": "Tbilisi",
+    "ka": "თბილისი"
+   },
+   "lead": {
+    "en": "A development regulation plan for a neighbourhood of low-rise houses in Tbilisi.",
+    "ka": "განაშენიანების რეგულირების გეგმა დაბალსართულიანი საცხოვრებელი სახლების უბნისთვის თბილისში."
+   },
+   "text": {
+    "en": [],
+    "ka": []
+   },
+   "facts": {
+    "en": [
+     [
+      "Scope",
+      "Development regulation plan"
+     ],
+     [
+      "Architects",
+      "Ekaterine Mindiashvili, Mikheil Giorgobiani"
+     ]
+    ],
+    "ka": [
+     [
+      "სამუშაო",
+      "განაშენიანების რეგულირების გეგმა"
+     ],
+     [
+      "არქიტექტორები",
+      "ეკატერინე მინდიაშვილი, მიხეილ გიორგობიანი"
+     ]
+    ]
+   },
+   "area": "26,500 m²"
+  },
+  {
+   "id": "samgori",
+   "type": "residential",
+   "status": "design",
+   "year": 2024,
+   "alt": null,
+   "lon": null,
+   "cover": "samgori-f1",
+   "gallery": [
+    "samgori-f1",
+    "samgori-f2",
+    "samgori-f3",
+    "samgori-f4",
+    "samgori-f5"
+   ],
+   "name": {
+    "en": "Residential Complex, Samgori",
+    "ka": "მრავალბინიანი საცხოვრებელი კომპლექსი, სამგორი"
+   },
+   "place": {
+    "en": "Samgori, Tbilisi",
+    "ka": "სამგორი, თბილისი"
+   },
+   "lead": {
+    "en": "A development regulation plan for a multi-apartment residential complex in Samgori.",
+    "ka": "განაშენიანების რეგულირების გეგმა მრავალბინიანი საცხოვრებელი კომპლექსისთვის სამგორში."
+   },
+   "text": {
+    "en": [],
+    "ka": []
+   },
+   "facts": {
+    "en": [
+     [
+      "Scope",
+      "Development regulation plan"
+     ],
+     [
+      "Architects",
+      "Mikheil Giorgobiani, Ekaterine Mindiashvili"
+     ]
+    ],
+    "ka": [
+     [
+      "სამუშაო",
+      "განაშენიანების რეგულირების გეგმა"
+     ],
+     [
+      "არქიტექტორები",
+      "მიხეილ გიორგობიანი, ეკატერინე მინდიაშვილი"
+     ]
+    ]
+   },
+   "area": "18,000 m²"
+  },
+  {
+   "id": "lisi",
+   "type": "residential",
+   "status": "design",
+   "year": 2023,
+   "alt": null,
+   "lon": null,
+   "cover": "lisi-f1",
+   "gallery": [
+    "lisi-f1",
+    "lisi-f2",
+    "lisi-f3",
+    "lisi-f4"
+   ],
+   "name": {
+    "en": "Residential Complex at Lisi",
+    "ka": "მრავალბინიანი საცხოვრებელი კომპლექსი ლისზე"
+   },
+   "place": {
+    "en": "Lisi, Tbilisi",
+    "ka": "ლისი, თბილისი"
+   },
+   "lead": {
+    "en": "A low-rise residential quarter among pines at Lisi, worked out as a development regulation plan.",
+    "ka": "დაბალსართულიანი საცხოვრებელი კვარტალი ფიჭვნარში, ლისზე. პროექტი განაშენიანების რეგულირების გეგმის სახით დამუშავდა."
+   },
+   "text": {
+    "en": [],
+    "ka": []
+   },
+   "facts": {
+    "en": [
+     [
+      "Scope",
+      "Development regulation plan"
+     ],
+     [
+      "Architects",
+      "Ekaterine Mindiashvili, Mikheil Giorgobiani"
+     ]
+    ],
+    "ka": [
+     [
+      "სამუშაო",
+      "განაშენიანების რეგულირების გეგმა"
+     ],
+     [
+      "არქიტექტორები",
+      "ეკატერინე მინდიაშვილი, მიხეილ გიორგობიანი"
+     ]
+    ]
+   },
+   "area": "16,000 m²"
+  },
+  {
+   "id": "dighomi",
+   "type": "residential",
+   "status": "design",
+   "year": 2020,
+   "alt": null,
+   "lon": null,
+   "cover": "dighomi-f1",
+   "gallery": [
+    "dighomi-f1",
+    "dighomi-f2",
+    "dighomi-f3"
+   ],
+   "name": {
+    "en": "Apartment Building, Dighomi",
+    "ka": "მრავალბინიანი საცხოვრებელი სახლი, დიღომი"
+   },
+   "place": {
+    "en": "Dighomi, Tbilisi",
+    "ka": "დიღომი, თბილისი"
+   },
+   "lead": {
+    "en": "An apartment building in Dighomi with a white grid facade and planted balconies.",
+    "ka": "მრავალბინიანი სახლი დიღომში, თეთრი ბადისებრი ფასადითა და გამწვანებული აივნებით."
+   },
+   "text": {
+    "en": [],
+    "ka": []
+   },
+   "facts": {
+    "en": [
+     [
+      "Architects",
+      "Mikheil Giorgobiani, Ekaterine Mindiashvili"
+     ]
+    ],
+    "ka": [
+     [
+      "არქიტექტორები",
+      "მიხეილ გიორგობიანი, ეკატერინე მინდიაშვილი"
+     ]
+    ]
+   },
+   "area": "6,000 m²"
+  },
+  {
+   "id": "tvalchrelidze",
+   "type": "residential",
+   "status": "design",
+   "year": 2017,
+   "alt": null,
+   "lon": null,
+   "cover": "tvalchrelidze-f1",
+   "gallery": [
+    "tvalchrelidze-f1",
+    "tvalchrelidze-f2",
+    "tvalchrelidze-f3",
+    "tvalchrelidze-f4",
+    "tvalchrelidze-f5"
+   ],
+   "name": {
+    "en": "Apartment Building, Tvalchrelidze Street",
+    "ka": "მრავალბინიანი საცხოვრებელი სახლი, თვალჭრელიძის ქუჩა"
+   },
+   "place": {
+    "en": "Tvalchrelidze Street, Tbilisi",
+    "ka": "თვალჭრელიძის ქუჩა, თბილისი"
+   },
+   "lead": {
+    "en": "An apartment building on Tvalchrelidze Street with a shifting pattern of white balconies.",
+    "ka": "მრავალბინიანი სახლი თვალჭრელიძის ქუჩაზე, თეთრი აივნების ცვალებადი რიტმით."
+   },
+   "text": {
+    "en": [],
+    "ka": []
+   },
+   "facts": {
+    "en": [
+     [
+      "Architects",
+      "Mikheil Giorgobiani, Mariam Makashvili, Nato Mikeladze, Luka Kasrashvili"
+     ]
+    ],
+    "ka": [
+     [
+      "არქიტექტორები",
+      "მიხეილ გიორგობიანი, მარიამ მაყაშვილი, ნატო მიქელაძე, ლუკა ქასრაშვილი"
+     ]
+    ]
+   },
+   "area": "18,000 m²"
+  },
+  {
+   "id": "shatberashvili",
+   "type": "residential",
+   "status": "design",
+   "year": 2017,
+   "alt": null,
+   "lon": null,
+   "cover": "shatberashvili-f1",
+   "gallery": [
+    "shatberashvili-f1",
+    "shatberashvili-f2",
+    "shatberashvili-f3"
+   ],
+   "name": {
+    "en": "Apartment Building, Shatberashvili Street",
+    "ka": "მრავალბინიანი საცხოვრებელი სახლი, შატბერაშვილის ქუჩა"
+   },
+   "place": {
+    "en": "Shatberashvili Street, Tbilisi",
+    "ka": "შატბერაშვილის ქუჩა, თბილისი"
+   },
+   "lead": {
+    "en": "An apartment building on Shatberashvili Street that combines light and dark facade panels.",
+    "ka": "მრავალბინიანი სახლი შატბერაშვილის ქუჩაზე, ღია და მუქი ფასადის პანელების შეხამებით."
+   },
+   "text": {
+    "en": [],
+    "ka": []
+   },
+   "facts": {
+    "en": [
+     [
+      "Architects",
+      "Mikheil Giorgobiani, Elene Beridze"
+     ]
+    ],
+    "ka": [
+     [
+      "არქიტექტორები",
+      "მიხეილ გიორგობიანი, ელენე ბერიძე"
+     ]
+    ]
+   },
+   "area": "7,000 m²"
+  },
+  {
+   "id": "house-2026",
+   "type": "residential",
+   "status": null,
+   "year": 2026,
+   "alt": null,
+   "lon": null,
+   "cover": "house-2026-f1",
+   "gallery": [
+    "house-2026-f1",
+    "house-2026-f2"
+   ],
+   "name": {
+    "en": "Private House, Tbilisi (2026)",
+    "ka": "ინდივიდუალური საცხოვრებელი სახლი, თბილისი (2026)"
+   },
+   "place": {
+    "en": "Tbilisi",
+    "ka": "თბილისი"
+   },
+   "lead": {
+    "en": "A house of white cubic volumes and planted terraces.",
+    "ka": "სახლი თეთრი კუბური მოცულობებითა და გამწვანებული ტერასებით."
+   },
+   "text": {
+    "en": [],
+    "ka": []
+   },
+   "facts": {
+    "en": [
+     [
+      "Architect",
+      "Mikheil Giorgobiani"
+     ]
+    ],
+    "ka": [
+     [
+      "არქიტექტორი",
+      "მიხეილ გიორგობიანი"
+     ]
+    ]
+   },
+   "area": "300 m²"
+  },
+  {
+   "id": "house-2025",
+   "type": "residential",
+   "status": null,
+   "year": 2025,
+   "alt": null,
+   "lon": null,
+   "cover": "house-2025-f1",
+   "gallery": [
+    "house-2025-f1",
+    "house-2025-f2",
+    "house-2025-f3",
+    "house-2025-f4",
+    "house-2025-f5",
+    "house-2025-f6",
+    "house-2025-f7",
+    "house-2025-f8",
+    "house-2025-f9"
+   ],
+   "name": {
+    "en": "Private House, Tbilisi (2025)",
+    "ka": "ინდივიდუალური საცხოვრებელი სახლი, თბილისი (2025)"
+   },
+   "place": {
+    "en": "Tbilisi",
+    "ka": "თბილისი"
+   },
+   "lead": {
+    "en": "A single-storey house of stone and timber among pines, with interiors designed by the studio.",
+    "ka": "ერთსართულიანი სახლი ქვითა და ხით, ფიჭვებს შორის. ინტერიერიც სტუდიამ დააპროექტა."
+   },
+   "text": {
+    "en": [],
+    "ka": []
+   },
+   "facts": {
+    "en": [
+     [
+      "Architects",
+      "Mikheil Giorgobiani, Temo Kvirkvelia, Tamar Iamanidze"
+     ]
+    ],
+    "ka": [
+     [
+      "არქიტექტორები",
+      "მიხეილ გიორგობიანი, თემო კვირკველია, თამარ იამანიძე"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "house-saguramo",
+   "type": "residential",
+   "status": null,
+   "year": 2025,
+   "alt": null,
+   "lon": null,
+   "cover": "house-saguramo-f1",
+   "gallery": [
+    "house-saguramo-f1",
+    "house-saguramo-f2",
+    "house-saguramo-f3"
+   ],
+   "name": {
+    "en": "Private House, Saguramo",
+    "ka": "ინდივიდუალური საცხოვრებელი სახლი, საგურამო"
+   },
+   "place": {
+    "en": "Saguramo, Mtskheta-Mtianeti",
+    "ka": "საგურამო, მცხეთა-მთიანეთი"
+   },
+   "lead": {
+    "en": "A house in Saguramo under a wide flat roof, opening to a garden and a pool.",
+    "ka": "სახლი საგურამოში ფართო ბრტყელი სახურავით, რომელიც ბაღისა და აუზისკენ იხსნება."
+   },
+   "text": {
+    "en": [],
+    "ka": []
+   },
+   "facts": {
+    "en": [
+     [
+      "Architect",
+      "Mikheil Giorgobiani"
+     ]
+    ],
+    "ka": [
+     [
+      "არქიტექტორი",
+      "მიხეილ გიორგობიანი"
+     ]
+    ]
+   },
+   "area": "300 m²"
+  },
+  {
+   "id": "house-2020",
+   "type": "residential",
+   "status": null,
+   "year": 2020,
+   "alt": null,
+   "lon": null,
+   "cover": "house-2020-f1",
+   "gallery": [
+    "house-2020-f1",
+    "house-2020-f2",
+    "house-2020-f3",
+    "house-2020-f4"
+   ],
+   "name": {
+    "en": "Private House, Tbilisi (2020)",
+    "ka": "ინდივიდუალური საცხოვრებელი სახლი, თბილისი (2020)"
+   },
+   "place": {
+    "en": "Tbilisi",
+    "ka": "თბილისი"
+   },
+   "lead": {
+    "en": "A large house on a slope, in dark stone and glass with broad terraces.",
+    "ka": "დიდი სახლი ფერდობზე: მუქი ქვა, მინა და ფართო ტერასები."
+   },
+   "text": {
+    "en": [],
+    "ka": []
+   },
+   "facts": {
+    "en": [
+     [
+      "Architects",
+      "Ekaterine Mindiashvili, Mikheil Giorgobiani"
+     ]
+    ],
+    "ka": [
+     [
+      "არქიტექტორები",
+      "ეკატერინე მინდიაშვილი, მიხეილ გიორგობიანი"
+     ]
+    ]
+   },
+   "area": "700 m²"
+  },
+  {
+   "id": "sakpatenti",
+   "type": "interior",
+   "status": "design",
+   "year": 2025,
+   "alt": null,
+   "lon": null,
+   "cover": "sakpatenti-f1",
+   "gallery": [
+    "sakpatenti-f1",
+    "sakpatenti-f2",
+    "sakpatenti-f3",
+    "sakpatenti-f4",
+    "sakpatenti-f5",
+    "sakpatenti-f6",
+    "sakpatenti-f7"
+   ],
+   "name": {
+    "en": "Sakpatenti Training Centre, Kutaisi",
+    "ka": "საქპატენტის სასწავლო ცენტრი, ქუთაისი"
+   },
+   "place": {
+    "en": "Kutaisi, Imereti",
+    "ka": "ქუთაისი, იმერეთი"
+   },
+   "lead": {
+    "en": "Interior design for Sakpatenti's training centre in Kutaisi, in soft pastel colours.",
+    "ka": "საქპატენტის სასწავლო ცენტრის ინტერიერის დიზაინი ქუთაისში, რბილ პასტელურ ფერებში."
+   },
+   "text": {
+    "en": [],
+    "ka": []
+   },
+   "facts": {
+    "en": [
+     [
+      "Scope",
+      "Interior design"
+     ],
+     [
+      "Architects",
+      "Mikheil Giorgobiani, Tamar Iamanidze, Nato Mikeladze, Ekaterine Mindiashvili, Mariam Makashvili, Luka Kasrashvili, Giorgi Gogrichiani"
+     ]
+    ],
+    "ka": [
+     [
+      "სამუშაო",
+      "ინტერიერის დიზაინი"
+     ],
+     [
+      "არქიტექტორები",
+      "მიხეილ გიორგობიანი, თამარ იამანიძე, ნატო მიქელაძე, ეკატერინე მინდიაშვილი, მარიამ მაყაშვილი, ლუკა ქასრაშვილი, გიორგი გოგრიჭიანი"
+     ]
+    ]
+   },
+   "area": "1,000 m²"
+  },
+  {
+   "id": "global-benefits",
+   "type": "interior",
+   "status": null,
+   "year": 2025,
+   "alt": null,
+   "lon": null,
+   "cover": "global-benefits-f1",
+   "gallery": [
+    "global-benefits-f1",
+    "global-benefits-f2"
+   ],
+   "name": {
+    "en": "Global Benefits Georgia, Tbilisi",
+    "ka": "Global Benefits Georgia, თბილისი"
+   },
+   "place": {
+    "en": "Tbilisi",
+    "ka": "თბილისი"
+   },
+   "lead": {
+    "en": "An office interior in dark tones with red meeting rooms and black steel partitions.",
+    "ka": "ოფისის ინტერიერი მუქ ტონებში, წითელი შეხვედრების ოთახებითა და შავი ლითონის ტიხრებით."
+   },
+   "text": {
+    "en": [],
+    "ka": []
+   },
+   "facts": {
+    "en": [
+     [
+      "Architects",
+      "Mikheil Giorgobiani, Nato Mikeladze"
+     ]
+    ],
+    "ka": [
+     [
+      "არქიტექტორები",
+      "მიხეილ გიორგობიანი, ნატო მიქელაძე"
+     ]
+    ]
+   },
+   "area": "700 m²"
+  },
+  {
+   "id": "bp",
+   "type": "interior",
+   "status": "design",
+   "year": 2022,
+   "alt": null,
+   "lon": null,
+   "cover": "bp-f1",
+   "gallery": [
+    "bp-f1",
+    "bp-f2",
+    "bp-f3",
+    "bp-f4",
+    "bp-f5",
+    "bp-f6",
+    "bp-f7",
+    "bp-f8"
+   ],
+   "name": {
+    "en": "BP Head Office, Tbilisi",
+    "ka": "BP-ის სათაო ოფისი, თბილისი"
+   },
+   "place": {
+    "en": "Tbilisi",
+    "ka": "თბილისი"
+   },
+   "lead": {
+    "en": "Interior design for BP's head office in Tbilisi: open workspaces, meeting rooms and planting.",
+    "ka": "BP-ის თბილისის სათაო ოფისის ინტერიერის დიზაინი: ღია სამუშაო სივრცეები, შეხვედრების ოთახები და გამწვანება."
+   },
+   "text": {
+    "en": [],
+    "ka": []
+   },
+   "facts": {
+    "en": [
+     [
+      "Scope",
+      "Interior design"
+     ],
+     [
+      "Architects",
+      "Mikheil Giorgobiani, Tamar Iamanidze, Nodo Khonelidze, Ekaterine Mindiashvili, Khatia Khvedelidze, Elene Beridze, Temo Kvirkvelia"
+     ]
+    ],
+    "ka": [
+     [
+      "სამუშაო",
+      "ინტერიერის დიზაინი"
+     ],
+     [
+      "არქიტექტორები",
+      "მიხეილ გიორგობიანი, თამარ იამანიძე, ნოდო ხონელიძე, ეკატერინე მინდიაშვილი, ხატია ხვედელიძე, ელენე ბერიძე, თემო კვირკველია"
+     ]
+    ]
+   },
+   "area": "600 m²"
+  },
+  {
+   "id": "office-space",
+   "type": "interior",
+   "status": "design",
+   "year": 2019,
+   "alt": null,
+   "lon": null,
+   "cover": "office-space-f1",
+   "gallery": [
+    "office-space-f1",
+    "office-space-f2",
+    "office-space-f3",
+    "office-space-f4",
+    "office-space-f5",
+    "office-space-f6"
+   ],
+   "name": {
+    "en": "Office Space, Saburtalo",
+    "ka": "საოფისე სივრცე, საბურთალო"
+   },
+   "place": {
+    "en": "Sulkhan Tsintsadze Street, Tbilisi",
+    "ka": "სულხან ცინცაძის ქუჩა, თბილისი"
+   },
+   "lead": {
+    "en": "A renovated office space in Saburtalo with exposed brick, plants and bright colour accents.",
+    "ka": "განახლებული საოფისე სივრცე საბურთალოზე: აგურის კედელი, მცენარეები და ფერადი აქცენტები."
+   },
+   "text": {
+    "en": [],
+    "ka": []
+   },
+   "facts": {
+    "en": [
+     [
+      "Scope",
+      "Interior design"
+     ],
+     [
+      "Architects",
+      "Mikheil Giorgobiani, Tamar Iamanidze, Khatia Khvedelidze, Sandro Datishvili, Tsotne Jakeli, Elene Beridze"
+     ]
+    ],
+    "ka": [
+     [
+      "სამუშაო",
+      "ინტერიერის დიზაინი"
+     ],
+     [
+      "არქიტექტორები",
+      "მიხეილ გიორგობიანი, თამარ იამანიძე, ხატია ხვედელიძე, სანდრო დათიშვილი, ცოტნე ჯაყელი, ელენე ბერიძე"
+     ]
+    ]
+   },
+   "area": "850 m²"
   }
  ],
  "lab": {
@@ -2040,16 +3854,16 @@ window.MHD_CONTENT=
   }
  ],
  "sketch": [
-  "gldani2",
+  "gldani-f1",
   "terjola0",
-  "khashuri2",
-  "zestafoni5",
-  "registry4",
+  "khashuri-f1",
+  "zestaponi-f1",
+  "registry-f1",
   "udabno3",
   "senaki7",
   "akhalkalaki8",
-  "stepantsminda5",
-  "tianeti5",
+  "stepantsminda-f1",
+  "tianeti-f1",
   "residential0"
  ],
  "materials": {

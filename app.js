@@ -61,7 +61,7 @@ function setLang(l){st.lang=l;T=S[l];store.set("mhd-lang",l);document.documentEl
 /* ---------- pieces ---------- */
 const card=p=>`<a class="card" href="#p-${p.id}">
  <div class="pic"><img src="${img(p.cover)}" alt="${esc(L(p.name))}" loading="lazy"></div>
- <div class="meta"><span>${L(D.types[p.type])} · ${p.year||L(D.status[p.status])}</span>${lvl(p)}</div>
+ <div class="meta"><span>${[L(D.types[p.type]),p.year||L(D.status[p.status])].filter(Boolean).join(" · ")}</span>${lvl(p)}</div>
  <h3>${L(p.name)}</h3><p class="pl">${L(p.place)}</p></a>`;
 const ctaBand=()=>`<section class="band cta-band"><div class="wrap in"><div><h2>${T.ctaTitle}</h2><p>${T.ctaLead}</p></div><a class="btn" href="#contact">${T.ctaBtn} <span class="ar">→</span></a></div></section>`;
 const SVG_ICONS=[
@@ -119,7 +119,7 @@ function vWork(){
 function vProject(id){
  const p=P(id);if(!p)return vWork();
  const i=D.projects.indexOf(p),pv=D.projects[(i-1+D.projects.length)%D.projects.length],nx=D.projects[(i+1)%D.projects.length];
- const facts=[[T.fLoc,L(p.place)],p.year?[T.fYear,p.year]:null,[T.fStatus,L(D.status[p.status])],[T.fType,L(D.types[p.type])],p.area?[T.fArea,p.area]:null,p.alt!=null?[T.fAlt,(p.alt>=100?"≈ ":"")+fmtAlt(p.alt)+" "+T.masl]:null,...(L(p.facts)||[])].filter(Boolean);
+ const facts=[[T.fLoc,L(p.place)],p.year?[T.fYear,p.year]:null,p.status&&D.status[p.status]?[T.fStatus,L(D.status[p.status])]:null,[T.fType,L(D.types[p.type])],p.area?[T.fArea,p.area]:null,p.alt!=null?[T.fAlt,(p.alt>=100?"≈ ":"")+fmtAlt(p.alt)+" "+T.masl]:null,...(L(p.facts)||[])].filter(Boolean);
  return `<section class="pj-hero${p.small?" small":""}"><img src="${img(p.cover)}" alt="${esc(L(p.name))}"></section>
  <section class="wrap pj-top"><div><p class="eyebrow"><a href="#work" style="text-decoration:none">← ${T.back}</a></p><h1>${L(p.name)}</h1><p class="lead">${L(p.lead)}</p>
    <div class="pj-body">${L(p.text).map(x=>`<p>${x}</p>`).join("")}</div></div>

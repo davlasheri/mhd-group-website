@@ -213,7 +213,7 @@ html[lang=ka] .nav a{font-size:14px}
 .pj-top .lead{margin-top:20px;color:var(--ink);font-size:clamp(19px,1.7vw,23px)}
 .pj-body p{margin-top:18px;max-width:64ch}
 .facts{margin:0;display:grid}
-.facts div{display:grid;grid-template-columns:118px minmax(0,1fr);gap:16px;padding:13px 0;border-top:1px solid var(--line);font-size:15.5px}
+.facts div{display:grid;grid-template-columns:132px minmax(0,1fr);gap:16px;padding:13px 0;border-top:1px solid var(--line);font-size:15.5px}
 .facts div:last-child{border-bottom:1px solid var(--line)}
 .facts dt{color:var(--mut)}.facts dd{margin:0;font-weight:550}
 @media(max-width:860px){.pj-top{grid-template-columns:minmax(0,1fr)}}

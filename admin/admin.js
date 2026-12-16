@@ -148,7 +148,7 @@ function secProjects(){
   const sk=C.sketch.includes(p.cover);p.small=p.small?"1":null;
   return [h("div",{class:"bar",style:"margin-bottom:14px"},h("button",{class:"btn ghost",type:"button",onclick:()=>{S.sel=null;paint();}},"← All projects"),h("h2",{style:"margin:0",text:p.name.en||"New project"}),h("span",{class:"sp"}),
     del(()=>{list.splice(S.sel,1);S.sel=null;touch();paint();})),
-   h("div",{class:"card"},h("div",{class:"row4"},fld("Address name (id)",inp(p,"id",{after:()=>{p.id=slug(p.id);}}),isNew?"Latin letters, used in the page link.":"Changing it changes the page link."),fld("Type",sel(p,"type",types)),fld("Status",sel(p,"status",stat)),fld("Year",inp(p,"year",{num:true,ph:"empty if none"}))),
+   h("div",{class:"card"},h("div",{class:"row4"},fld("Address name (id)",inp(p,"id",{after:()=>{p.id=slug(p.id);}}),isNew?"Latin letters, used in the page link.":"Changing it changes the page link."),fld("Type",sel(p,"type",types)),fld("Status",sel(p,"status",[["","Not stated"]].concat(stat),{nullable:true})),fld("Year",inp(p,"year",{num:true,ph:"empty if none"}))),
     h("div",{class:"row4"},fld("Area",inp(p,"area",{ph:"for example 450 m²"})),fld("Altitude, metres",inp(p,"alt",{num:true}),"Shown on the page and on the home page drawing."),fld("Longitude",inp(p,"lon",{num:true}),"Places it on the west to east drawing. Empty hides it."),
      fld("Small image",sel(p,"small",[["","No"],["1","Yes, do not stretch the cover"]],{nullable:true})))),
    h("div",{class:"card"},langHead(),bi("Name",p,"name"),bi("Place",p,"place"),bi("Short summary",p,"lead",{multi:true}),lines("Description (blank line between paragraphs)",p,"text","\n\n"),facts(p)),
