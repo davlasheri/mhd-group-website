@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Walk inside the Mtskheta house · MHD Group</title>
+<meta name="description" content="Interactive 3D walk-through of a three-level family house on a sloping plot. You walk room by room in first person, climb the stairs, jump to rooms from a floor plan map, cut the house open floor by floor, and switch on a heating and cooling layer that shows the heat pump, tanks, pipes, warm floors and fan coils with plain explanations.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#191714,#efebe5);--mut:light-dark(#5f5850,#b4aca2);--pan:light-dark(#fff,#24211e);--line:light-dark(#cfc8be,#3a3631);--acc:#c8371e;--red:#d1342f;--blue:#1f6fd1}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{max-width:1240px;margin:0 auto;padding:20px 16px 12px}
+h1{font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 6px;font-weight:700}
+header p{margin:0;color:var(--mut);max-width:70ch}
+main{max-width:1240px;margin:0 auto;padding:0 16px 40px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 0}
+button,select{font:500 15px "Schibsted Grotesk",sans-serif;min-height:44px;padding:0 14px;border:1px solid var(--line);background:var(--pan);color:var(--ink);border-radius:6px;cursor:pointer}
+select{font-size:16px}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,select:focus-visible,input:focus-visible+span,canvas:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+label.tg{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:6px;background:var(--pan);cursor:pointer;font-weight:500}
+label.tg input{width:18px;height:18px;accent-color:var(--acc)}
+.sep{flex:1}
+#stage{position:relative;width:100%;height:min(74vh,760px);min-height:420px;background:#9fb3c4;border-radius:8px;overflow:hidden;touch-action:none}
+#stage canvas{display:block;width:100%;height:100%;outline:none}
+#load{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-weight:500;text-align:center;padding:20px;background:linear-gradient(#8ea7bd,#c9d3d6)}
+.labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.lab{position:absolute;left:0;top:0;white-space:nowrap;font:600 13px "Schibsted Grotesk",sans-serif;padding:3px 8px;border-radius:4px;will-change:transform}
+.lab.room{background:rgba(25,23,20,.72);color:#fff}
+.lab.hv{background:#fff;color:#191714;border:1.5px solid var(--red);pointer-events:auto;cursor:pointer}
+#miniWrap{position:absolute;right:10px;top:10px;width:min(46%,360px);background:rgba(244,241,236,.94);border-radius:6px;padding:6px 6px 4px;box-shadow:0 2px 10px rgba(0,0,0,.2);color:#191714}
+#mini{display:block;width:100%;aspect-ratio:31.3/13.2;cursor:crosshair}
+#lvName{font:600 13px "Schibsted Grotesk",sans-serif;display:flex;justify-content:space-between}
+#pad{position:absolute;left:10px;bottom:10px;display:grid;grid-template-columns:repeat(3,48px);gap:6px}
+#pad button{min-height:48px;padding:0;background:rgba(255,255,255,.86);color:#191714;border:0;font-size:20px;user-select:none;-webkit-user-select:none;touch-action:none}
+#pad button:active{background:#fff}
+#info{position:absolute;left:10px;top:10px;width:min(380px,calc(100% - 20px));background:#fff;color:#191714;border-radius:6px;padding:14px 16px;box-shadow:0 4px 18px rgba(0,0,0,.25);border-left:5px solid var(--red)}
+#info h3{margin:0 30px 6px 0;font-size:18px;line-height:1.2}
+#info p{margin:0;font-size:15px}
+#infoX{position:absolute;right:6px;top:6px;min-height:36px;width:36px;padding:0;border:0;background:none;color:#191714;font-size:22px}
+#cutRow[hidden],#tour[hidden],#info[hidden]{display:none}
+#stage.over #pad{display:none}
+.help{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:18px}
+.help div{background:var(--pan);border:1px solid var(--line);border-radius:8px;padding:14px 16px}
+.help h2{font-size:17px;margin:0 0 6px}
+.help p,.help li{margin:0;color:var(--mut);font-size:15px}
+.help ul{margin:0;padding-left:18px}
+kbd{font:600 13px "Schibsted Grotesk",sans-serif;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 5px;background:var(--bg);color:var(--ink)}
+#tour{margin-top:12px;background:var(--pan);border:1px solid var(--line);border-radius:8px;padding:14px 16px}
+#tour h2{font-size:20px;margin:0 0 4px}
+#tour>p{margin:0 0 10px;color:var(--mut)}
+.steps{display:flex;flex-wrap:wrap;gap:8px;counter-reset:s}
+.steps button{display:flex;align-items:center;gap:8px;text-align:left}
+.steps button::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--red);color:#fff;font-size:13px;flex:none}
+.key{display:flex;flex-wrap:wrap;gap:14px;margin-top:12px;font-size:14px;color:var(--mut)}
+.key span::before{content:"";display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:6px;vertical-align:-2px;background:var(--c)}
+.note{font-size:14px;color:var(--mut);margin-top:16px;max-width:90ch}
+@media(max-width:700px){#miniWrap{width:58%}#pad{grid-template-columns:repeat(3,44px)}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style></head><body>
+<header>
+  <p style="margin:0 0 10px"><a href="../" style="color:inherit;font-weight:500">← MHD Group</a></p>
+  <h1>Walk inside the house</h1>
+  <p>A family house in Mtskheta, built from the plans and furnished, with the parking at the gate end and the pergola. Walk in from the gate, take the stair up, and switch on the heating and cooling to see where every part sits.</p>
+</header>
+<main>
+  <div class="bar">
+    <select id="places" aria-label="Go to a place"></select>
+    <button id="modeWalk" type="button" aria-pressed="true">Walk</button>
+    <button id="modeOver" type="button" aria-pressed="false">Cut-away view</button>
+    <span id="cutRow" hidden>
+      <button type="button" data-cut="0">Lower</button>
+      <button type="button" data-cut="1">First</button>
+      <button type="button" data-cut="2">Second</button>
+      <button type="button" data-cut="3">Whole house</button>
+    </span>
+    <span class="sep"></span>
+    <label class="tg"><input type="checkbox" id="rooms" checked><span>Room names</span></label>
+    <label class="tg"><input type="checkbox" id="hvac"><span>Heating &amp; cooling</span></label>
+  </div>
+  <div id="stage">
+    <div id="load">Loading the house…</div>
+    <div id="miniWrap"><div id="lvName"></div><canvas id="mini" aria-label="Floor plan of the current floor. Click to stand there."></canvas></div>
+    <div id="pad" aria-label="Walk buttons">
+      <span></span><button type="button" data-hold="f" aria-label="Forward">▲</button><span></span>
+      <button type="button" data-hold="tl" aria-label="Turn left">↺</button><button type="button" data-hold="b" aria-label="Back">▼</button><button type="button" data-hold="tr" aria-label="Turn right">↻</button>
+    </div>
+    <div id="info" hidden role="dialog" aria-live="polite"><button id="infoX" type="button" aria-label="Close">×</button><h3 id="infoT"></h3><p id="infoB"></p></div>
+  </div>
+
+  <section id="tour" hidden>
+    <h2>Follow the heat, step by step</h2>
+    <p>Each button takes you to that spot and explains it. Click any red-labelled or coloured part in the model for its explanation.</p>
+    <div class="steps">
+      <button type="button" data-go="0">Heat pump outside</button>
+      <button type="button" data-go="1">Technical room</button>
+      <button type="button" data-go="2">Pipes in the dining ceiling</button>
+      <button type="button" data-go="3">Shaft by the stair</button>
+      <button type="button" data-go="4">Manifold in the hall</button>
+      <button type="button" data-go="5">Warm floors</button>
+      <button type="button" data-go="6">Cooling in the common room</button>
+      <button type="button" data-go="7">Bedroom cooling upstairs</button>
+    </div>
+    <div class="key">
+      <span style="--c:#d1342f">Warm floor loops, flow pipes</span>
+      <span style="--c:#1f6fd1">Return pipes, cool air</span>
+      <span style="--c:#a9cdf5">Fan coils in the ceiling</span>
+      <span style="--c:#c62e28">Manifolds</span>
+      <span style="--c:#2a8f3c">Fresh air ducts</span>
+      <span style="--c:#e08a1e">Hot tap water</span>
+    </div>
+  </section>
+
+  <div class="help">
+    <div><h2>Walk</h2><ul><li>Drag to look around.</li><li><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or arrows to walk, <kbd>Shift</kbd> to go faster.</li><li>Or click a spot on the floor and you walk there. On a phone, use the arrow buttons.</li></ul></div>
+    <div><h2>Find your way</h2><ul><li>The plan in the corner shows the floor you are on and where you look. Click it to jump.</li><li>The list at the top takes you to any room.</li><li>Walk up and down the stair; the plan changes floor with you.</li></ul></div>
+    <div><h2>See it all at once</h2><ul><li>Cut-away view takes the roof off. Pick a floor to see its rooms from above.</li><li>Click any floor in the cut-away view to stand there.</li></ul></div>
+  </div>
+  <p class="note">Built from the AutoCAD plans (rooms, walls, stair) and the heating and cooling drawings H-01 to H-03. Heights, door swings, bathroom fittings and furniture are our reading where the plans do not show them. The heating and cooling parts are a concept, not a final design. Visualisation only, not for construction.</p>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="scene.js"></script>
+<script src="walk.js"></script>
+<script>
+{
+  const ld = document.getElementById('load');
+  fetch('spec.json').then(r => r.json()).then(spec => {
+    ld.remove();
+    window.W = MtskhetaWalk.start(spec, { box: document.getElementById('stage') });
+  }).catch(e => { ld.textContent = 'The 3D model could not load. Reload the page to try again.'; console.error(e); });
+}
+</script>
+</body></html>
